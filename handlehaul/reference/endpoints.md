@@ -1,0 +1,88 @@
+# HandleHaul endpoint reference
+
+Generated from `https://api.handlehaul.com/openapi.json`. Base URL `https://api.handlehaul.com/v1`, header `X-Api-Key`. All routes are `GET`.
+
+Every route also takes `fresh=true` (skip the cache, always billed). List routes take `cursor`. Instagram user routes take `by=username|id`. TikTok routes take `raw=true` (TikTok's own JSON in `data`, same price).
+
+Cost: 1 credit per successful call or page unless marked free. +1 credit when a username has to be looked up (`meta.lookup_credits`); numeric ids and TikTok secUids never pay it.
+
+## Instagram: accounts
+
+| Route | MCP tool | What it returns | Other parameters |
+|---|---|---|---|
+| `/users/by-username/{username}` | `get_profile` | Profile by username. The full public profile, including the numeric user id. 1 credit. |  |
+| `/users/by-id/{id}` | `get_profile` | Profile by user id. The full public profile for a numeric user id. 1 credit. |  |
+| `/users/{user}` | `get_profile` | Profile by username or id. Same as the two routes above; accepts either. 1 credit. |  |
+| `/users/{user}/followers` | `get_followers` | Followers, newest first. Up to 25 accounts a page. 1 credit a page. | `strict_order` |
+| `/users/{user}/following` | `get_following` | Following, newest first. Up to about 200 accounts a page, newest first. 1 credit a page (free from cache). | `strict_order` |
+| `/users/{user}/posts` | `get_posts` | Recent posts. Newest posts first, about 12 a page. 1 credit a page. |  |
+| `/search/users` | `search_users` | Search accounts by name. Up to about 40 results per search. 1 credit a page. | `q` required |
+| `/users/{user}/reels` | `get_reels` | Reels of an account, newest first (or most viewed). 1 credit a page. Page size about 12. | `sort` (recent, views) |
+| `/users/{user}/tagged` | `get_tagged_posts` | Posts the account is tagged in. 1 credit a page. Page size about 12. |  |
+| `/users/{user}/reposts` | `get_reposts` | Posts the account reposted. 1 credit a page. Page size about 12. |  |
+| `/users/{user}/stories` | `get_stories` | Live stories (last 24 hours). 1 credit a page. |  |
+| `/users/{user}/highlights` | `get_highlights` | Story highlights of an account. 1 credit a page. |  |
+| `/users/{user}/account-details` | `get_account_details` | When the account joined, its country and username changes. 1 credit. |  |
+| `/users/{user}/related` | `get_similar_accounts` | Accounts similar to this one. 1 credit a page. Page size up to about 80. |  |
+
+## Instagram: posts, comments, stories, highlights
+
+| Route | MCP tool | What it returns | Other parameters |
+|---|---|---|---|
+| `/posts/stats` | `get_post_stats` | Like, comment and view counts for up to 20 posts in one call. 1 credit. | `ids` required |
+| `/posts/{post}` | `get_post` | One post or reel by shortcode, id or URL. 1 credit. |  |
+| `/posts/{post}/comments` | `get_comments` | Comments on a post. 1 credit a page. Page size about 15. | `sort` (top, newest) |
+| `/posts/{post}/likers` | `get_post_likers` | Accounts that liked a post. 1 credit a page. Page size about 100. |  |
+| `/comments/{comment}/replies` | `get_comment_replies` | Replies to a comment. 1 credit a page. | `post` required |
+| `/comments/{comment}/likers` | `get_comment_likers` | Accounts that liked a comment. 1 credit a page. |  |
+| `/stories/{story}` | `get_story` | One story by id. 1 credit. |  |
+| `/highlights/{highlight}` | `get_highlight_stories` | The stories inside a highlight. 1 credit a page. |  |
+
+## Instagram: hashtags, places, audio
+
+| Route | MCP tool | What it returns | Other parameters |
+|---|---|---|---|
+| `/search/hashtags` | `search_hashtags` | Find hashtags. 1 credit a page. | `q` required |
+| `/search/places` | `search_places` | Find places by name or near a point. 1 credit a page. | `q`, `lat`, `lng` |
+| `/search/audio` | `search_audio` | Find songs and original audio. 1 credit a page. | `q` required |
+| `/hashtags/{tag}` | `get_hashtag` | A hashtag and its post count. 1 credit. |  |
+| `/hashtags/{tag}/posts` | `get_hashtag_posts` | Top posts for a hashtag. 1 credit a page. |  |
+| `/places/{place}` | `get_place` | A place: name, category, address, contact. 1 credit. |  |
+| `/places/{place}/posts` | `get_place_posts` | Top or recent posts tagged at a place. 1 credit a page. | `sort` (top, recent) |
+| `/audio/trending` | `get_trending_audio` | Trending audio on Reels. 1 credit a page. |  |
+| `/audio/{audio}` | `get_audio` | A song or original audio. 1 credit. |  |
+| `/audio/{audio}/reels` | `get_audio_reels` | Reels that use an audio. 1 credit a page. |  |
+
+## TikTok
+
+| Route | MCP tool | What it returns | Other parameters |
+|---|---|---|---|
+| `/tiktok/users/{user}` | `tiktok_get_profile` | TikTok profile: bio, verified and private flags, follower, following, like and video counts. 1 credit. |  |
+| `/tiktok/users/{user}/posts` | `tiktok_get_posts` | Videos and photo posts of a TikTok account, newest first. 1 credit a page. Page size about 16. |  |
+| `/tiktok/users/{user}/reposts` | `tiktok_get_reposts` | Videos a TikTok account reposted. 1 credit a page. Page size up to 30. |  |
+| `/tiktok/users/{user}/liked` | `tiktok_get_liked` | Videos a TikTok account liked (when its liked list is public). 1 credit a page. Page size about 16. |  |
+| `/tiktok/users/{user}/followers` | `tiktok_get_followers` | Followers of a TikTok account. 1 credit a page. Page size about 30. |  |
+| `/tiktok/users/{user}/following` | `tiktok_get_following` | Accounts a TikTok account follows. 1 credit a page. Page size about 30. |  |
+| `/tiktok/users/{user}/playlists` | `tiktok_get_playlists` | Playlists of a TikTok account. 1 credit a page. |  |
+| `/tiktok/users/{user}/stories` | `tiktok_get_stories` | Live stories of a TikTok account. 1 credit a page. |  |
+| `/tiktok/users/{user}/suggested` | `tiktok_get_suggested` | Accounts TikTok suggests alongside this one (one page). 1 credit a page. Page size up to 30, one page. |  |
+| `/tiktok/posts/{post}` | `tiktok_get_post` | One TikTok video or photo post by id or URL. 1 credit. |  |
+| `/tiktok/posts/{post}/comments` | `tiktok_get_comments` | Comments on a TikTok post. 1 credit a page. Page size about 20. |  |
+| `/tiktok/posts/{post}/transcript` | `tiktok_get_transcript` | Transcript of a TikTok video from its auto-captions. 1 credit. | `lang` |
+| `/tiktok/comments/{comment}/replies` | `tiktok_get_comment_replies` | Replies to a TikTok comment. 1 credit a page. Page size about 3. | `post` required |
+| `/tiktok/music/{music}` | `tiktok_get_music` | A TikTok sound: title, artist, duration and how many posts use it. 1 credit. |  |
+| `/tiktok/music/{music}/posts` | `tiktok_get_music_posts` | Posts that use a TikTok sound. 1 credit a page. Page size up to 30. |  |
+| `/tiktok/hashtags/{tag}` | `tiktok_get_hashtag` | A TikTok hashtag with its post and view counts. 1 credit. |  |
+| `/tiktok/hashtags/{tag}/posts` | `tiktok_get_hashtag_posts` | Posts under a TikTok hashtag. 1 credit a page. Page size up to 30. |  |
+| `/tiktok/search` | `tiktok_search` | Search TikTok: top videos, users, videos, photo posts, live streams or sounds. 1 credit a page. Page size about 10 to 12. | `q` required, `type` (top, users, videos, photo, live, music), `region` |
+| `/tiktok/post/transcript` | `tiktok_get_transcript` | Transcript of a TikTok video, by url or id in the query. Same as /tiktok/posts/{post}/transcript. 1 credit. | `url`, `id`, `lang` |
+
+## Utilities
+
+| Route | MCP tool | What it returns | Other parameters |
+|---|---|---|---|
+| `/resolve` | `resolve_instagram_url` | Instagram URL to type, ids and the next tool to call (free) | `url` required |
+| `/status` | `(none)` | Service status (no key) |  |
+| `/account` | `get_balance` | Your balance and limits (free) |  |
+
+Page sizes are approximate and set by the platform. The newest rows are on page one.
