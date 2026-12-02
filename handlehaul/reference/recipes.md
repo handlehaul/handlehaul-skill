@@ -26,7 +26,7 @@ Five common jobs, with the calls in order and what each costs. Tool names are MC
 
 **TikTok, by keyword:** `tiktok_search` (`/tiktok/search?q=&type=videos&region=US`). `type` is one of `top`, `users`, `videos`, `photo`, `live`, `music`; `region` is a 2-letter country code (default US). About 10 to 12 results a page.
 
-**Instagram:** `get_hashtag_posts` (`/hashtags/{tag}/posts`) for top posts under a hashtag; `get_trending_audio` (`/audio/trending`) for sounds trending on Reels, then `get_audio_reels` (`/audio/{audio}/reels`) for the reels using one; `search_audio` to find a sound by name.
+**Instagram:** `get_hashtag_posts` (`/instagram/hashtags/{tag}/posts`) for top posts under a hashtag; `get_trending_audio` (`/instagram/audio/trending`) for sounds trending on Reels, then `get_audio_reels` (`/instagram/audio/{audio}/reels`) for the reels using one; `search_audio` to find a sound by name.
 
 **Useful metrics**
 
@@ -45,10 +45,10 @@ Five common jobs, with the calls in order and what each costs. Tool names are MC
 
 **Instagram**
 
-1. `get_profile` (`/users/{user}`): `counts.followers`, `counts.following`, `counts.posts`, `is_verified`, `is_private`, `is_business`, `category`, `external_url`. Keep the numeric `id` for every later call (saves the lookup credit). 1 credit.
-2. `get_reels` with `sort: recent` (`/users/{id}/reels`), and/or `get_posts` (`/users/{id}/posts`): about 12 a page. One or two pages gives the last 12 to 24 pieces. 1 credit a page.
-3. `get_account_details` (`/users/{id}/account-details`): join month and year, country, number of username changes. 1 credit.
-4. Optional: `get_similar_accounts` (`/users/{id}/related`) for lookalike creators to compare against, and a page of `get_comments` on one or two recent posts to see whether comments are real conversation.
+1. `get_profile` (`/instagram/users/{user}`): `counts.followers`, `counts.following`, `counts.posts`, `is_verified`, `is_private`, `is_business`, `category`, `external_url`. Keep the numeric `id` for every later call (saves the lookup credit). 1 credit.
+2. `get_reels` with `sort: recent` (`/instagram/users/{id}/reels`), and/or `get_posts` (`/instagram/users/{id}/posts`): about 12 a page. One or two pages gives the last 12 to 24 pieces. 1 credit a page.
+3. `get_account_details` (`/instagram/users/{id}/account-details`): join month and year, country, number of username changes. 1 credit.
+4. Optional: `get_similar_accounts` (`/instagram/users/{id}/related`) for lookalike creators to compare against, and a page of `get_comments` on one or two recent posts to see whether comments are real conversation.
 
 **TikTok**
 
@@ -87,7 +87,7 @@ There is no transcript endpoint for Instagram Reels. Offer the caption from `get
 **Goal:** answer "who did @x follow recently" or "who are @x's newest followers" on Instagram.
 
 1. `get_profile` once to confirm the account is public and get the numeric `id`. If it answers `private_account`, stop: the list is not available.
-2. `get_following` (`/users/{id}/following`): about 200 accounts a page, position 1 = most recent follow. Or `get_followers` (`/users/{id}/followers`): up to 25 a page, newest follower first.
+2. `get_following` (`/instagram/users/{id}/following`): about 200 accounts a page, position 1 = most recent follow. Or `get_followers` (`/instagram/users/{id}/followers`): up to 25 a page, newest follower first.
 3. Read `meta.order`. Only describe positions as recency when it is `"newest_first"`. For a job where order matters, pass `strict_order: true` (`?strict_order=true`): you get a free `503 order_unavailable` instead of an out-of-order list, and can retry shortly.
 4. Read `meta.list_hidden`. If `true`, the account hides that list: say so, do not report it as empty.
 5. Page only as far as needed: the newest rows are on page one. The 50 newest followers = 2 pages; the 200 most recent follows = 1 page.
@@ -109,8 +109,8 @@ There is no transcript endpoint for Instagram Reels. Offer the caption from `get
 **Instagram**
 
 1. Get the post: `get_post` accepts a shortcode, numeric id or instagram.com URL; `resolve_instagram_url` (free) turns any Instagram link into ids.
-2. `get_comments` (`/posts/{post}/comments?sort=top|newest`): about 15 a page. `top` for the comments people engaged with most, `newest` for the latest reaction.
-3. For threads that matter (high `reply_count`), `get_comment_replies` (`/comments/{comment}/replies?post={post}`): the post is required.
+2. `get_comments` (`/instagram/posts/{post}/comments?sort=top|newest`): about 15 a page. `top` for the comments people engaged with most, `newest` for the latest reaction.
+3. For threads that matter (high `reply_count`), `get_comment_replies` (`/instagram/comments/{comment}/replies?post={post}`): the post is required.
 
 **TikTok**
 

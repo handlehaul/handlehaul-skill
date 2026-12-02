@@ -28,20 +28,20 @@ Never print, log or echo the API key. Read it from `HANDLEHAUL_API_KEY`.
 
 | Question | MCP tool | REST |
 |---|---|---|
-| Who did @x follow most recently? | `get_following` | `GET /users/{user}/following` (~200 a page, newest first) |
-| Who are @x's newest followers? | `get_followers` | `GET /users/{user}/followers` (up to 25 a page, newest first) |
-| Profile, counts, is it public, numeric id | `get_profile` | `GET /users/{user}` |
-| Recent posts / reels with counts | `get_posts`, `get_reels` (`sort` recent or views) | `GET /users/{user}/posts`, `/reels?sort=views` |
-| Account age, country, username changes | `get_account_details` | `GET /users/{user}/account-details` |
-| Lookalike creators / competitors | `get_similar_accounts`, `tiktok_get_suggested` | `GET /users/{user}/related`, `/tiktok/users/{user}/suggested` |
-| Counts for many posts at once | `get_post_stats` (1 to 20 posts, 1 credit) | `GET /posts/stats?ids=a,b,c` |
-| Comments on a post | `get_comments`, `tiktok_get_comments` | `GET /posts/{post}/comments?sort=top\|newest`, `/tiktok/posts/{post}/comments` |
-| Top posts for a hashtag | `get_hashtag_posts`, `tiktok_get_hashtag_posts` | `GET /hashtags/{tag}/posts`, `/tiktok/hashtags/{tag}/posts` |
-| Posts using a sound | `get_audio_reels`, `tiktok_get_music_posts` | `GET /audio/{audio}/reels`, `/tiktok/music/{music}/posts` |
-| Trending Reels audio | `get_trending_audio` | `GET /audio/trending` |
+| Who did @x follow most recently? | `get_following` | `GET /instagram/users/{user}/following` (~200 a page, newest first) |
+| Who are @x's newest followers? | `get_followers` | `GET /instagram/users/{user}/followers` (up to 25 a page, newest first) |
+| Profile, counts, is it public, numeric id | `get_profile` | `GET /instagram/users/{user}` |
+| Recent posts / reels with counts | `get_posts`, `get_reels` (`sort` recent or views) | `GET /instagram/users/{user}/posts`, `/reels?sort=views` |
+| Account age, country, username changes | `get_account_details` | `GET /instagram/users/{user}/account-details` |
+| Lookalike creators / competitors | `get_similar_accounts`, `tiktok_get_suggested` | `GET /instagram/users/{user}/related`, `/tiktok/users/{user}/suggested` |
+| Counts for many posts at once | `get_post_stats` (1 to 20 posts, 1 credit) | `GET /instagram/posts/stats?ids=a,b,c` |
+| Comments on a post | `get_comments`, `tiktok_get_comments` | `GET /instagram/posts/{post}/comments?sort=top\|newest`, `/tiktok/posts/{post}/comments` |
+| Top posts for a hashtag | `get_hashtag_posts`, `tiktok_get_hashtag_posts` | `GET /instagram/hashtags/{tag}/posts`, `/tiktok/hashtags/{tag}/posts` |
+| Posts using a sound | `get_audio_reels`, `tiktok_get_music_posts` | `GET /instagram/audio/{audio}/reels`, `/tiktok/music/{music}/posts` |
+| Trending Reels audio | `get_trending_audio` | `GET /instagram/audio/trending` |
 | Keyword search on TikTok | `tiktok_search` (`type`: top, users, videos, photo, live, music; `region`) | `GET /tiktok/search?q=&type=&region=` |
 | TikTok video to text | `tiktok_get_transcript` | `GET /tiktok/post/transcript?url=` or `/tiktok/posts/{post}/transcript` |
-| An Instagram link to ids | `resolve_instagram_url` (free) | `GET /resolve?url=` (free) |
+| An Instagram link to ids | `resolve_instagram_url` (free) | `GET /instagram/resolve?url=` (free) |
 | Balance, limits, key usage | `get_balance` (free) | `GET /account` (free) |
 
 The full endpoint list with page sizes is in [reference/endpoints.md](reference/endpoints.md). Workflows for the five common jobs are in [reference/recipes.md](reference/recipes.md). Error codes and retry rules are in [reference/errors.md](reference/errors.md).
@@ -52,10 +52,10 @@ There is no transcript endpoint for Instagram Reels. If asked, say so and offer 
 
 ```bash
 # Profile first: confirms the account is public and returns the numeric id
-curl -s "https://api.handlehaul.com/v1/users/instagram" -H "X-Api-Key: $HANDLEHAUL_API_KEY"
+curl -s "https://api.handlehaul.com/v1/instagram/users/instagram" -H "X-Api-Key: $HANDLEHAUL_API_KEY"
 
 # Then use the id (no lookup credit)
-curl -s "https://api.handlehaul.com/v1/users/25025320/following" -H "X-Api-Key: $HANDLEHAUL_API_KEY"
+curl -s "https://api.handlehaul.com/v1/instagram/users/25025320/following" -H "X-Api-Key: $HANDLEHAUL_API_KEY"
 
 # TikTok transcript by link (URL in the query, so no path encoding needed)
 curl -s -G "https://api.handlehaul.com/v1/tiktok/post/transcript" \

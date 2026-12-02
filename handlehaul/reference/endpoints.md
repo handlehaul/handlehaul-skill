@@ -10,48 +10,48 @@ Cost: 1 credit per successful call or page unless marked free. +1 credit when a 
 
 | Route | MCP tool | What it returns | Other parameters |
 |---|---|---|---|
-| `/users/by-username/{username}` | `get_profile` | Profile by username. The full public profile, including the numeric user id. 1 credit. |  |
-| `/users/by-id/{id}` | `get_profile` | Profile by user id. The full public profile for a numeric user id. 1 credit. |  |
-| `/users/{user}` | `get_profile` | Profile by username or id. Same as the two routes above; accepts either. 1 credit. |  |
-| `/users/{user}/followers` | `get_followers` | Followers, newest first. Up to 25 accounts a page. 1 credit a page. | `strict_order` |
-| `/users/{user}/following` | `get_following` | Following, newest first. Up to about 200 accounts a page, newest first. 1 credit a page (free from cache). | `strict_order` |
-| `/users/{user}/posts` | `get_posts` | Recent posts. Newest posts first, about 12 a page. 1 credit a page. |  |
-| `/search/users` | `search_users` | Search accounts by name. Up to about 40 results per search. 1 credit a page. | `q` required |
-| `/users/{user}/reels` | `get_reels` | Reels of an account, newest first (or most viewed). 1 credit a page. Page size about 12. | `sort` (recent, views) |
-| `/users/{user}/tagged` | `get_tagged_posts` | Posts the account is tagged in. 1 credit a page. Page size about 12. |  |
-| `/users/{user}/reposts` | `get_reposts` | Posts the account reposted. 1 credit a page. Page size about 12. |  |
-| `/users/{user}/stories` | `get_stories` | Live stories (last 24 hours). 1 credit a page. |  |
-| `/users/{user}/highlights` | `get_highlights` | Story highlights of an account. 1 credit a page. |  |
-| `/users/{user}/account-details` | `get_account_details` | When the account joined, its country and username changes. 1 credit. |  |
-| `/users/{user}/related` | `get_similar_accounts` | Accounts similar to this one. 1 credit a page. Page size up to about 80. |  |
+| `/instagram/users/by-username/{username}` | `get_profile` | Profile by username. The full public profile, including the numeric user id. 1 credit. |  |
+| `/instagram/users/by-id/{id}` | `get_profile` | Profile by user id. The full public profile for a numeric user id. 1 credit. |  |
+| `/instagram/users/{user}` | `get_profile` | Profile by username or id. Same as the two routes above; accepts either. 1 credit. |  |
+| `/instagram/users/{user}/followers` | `get_followers` | Followers, newest first. Up to 25 accounts a page. 1 credit a page. | `strict_order` |
+| `/instagram/users/{user}/following` | `get_following` | Following, newest first. Up to about 200 accounts a page, newest first. 1 credit a page (free from cache). | `strict_order` |
+| `/instagram/users/{user}/posts` | `get_posts` | Recent posts. Newest posts first, about 12 a page. 1 credit a page. |  |
+| `/instagram/search/users` | `search_users` | Search accounts by name. Up to about 40 results per search. 1 credit a page. | `q` required |
+| `/instagram/users/{user}/reels` | `get_reels` | Reels of an account, newest first (or most viewed). 1 credit a page. Page size about 12. | `sort` (recent, views) |
+| `/instagram/users/{user}/tagged` | `get_tagged_posts` | Posts the account is tagged in. 1 credit a page. Page size about 12. |  |
+| `/instagram/users/{user}/reposts` | `get_reposts` | Posts the account reposted. 1 credit a page. Page size about 12. |  |
+| `/instagram/users/{user}/stories` | `get_stories` | Live stories (last 24 hours). 1 credit a page. |  |
+| `/instagram/users/{user}/highlights` | `get_highlights` | Story highlights of an account. 1 credit a page. |  |
+| `/instagram/users/{user}/account-details` | `get_account_details` | When the account joined, its country and username changes. 1 credit. |  |
+| `/instagram/users/{user}/related` | `get_similar_accounts` | Accounts similar to this one. 1 credit a page. Page size up to about 80. |  |
 
 ## Instagram: posts, comments, stories, highlights
 
 | Route | MCP tool | What it returns | Other parameters |
 |---|---|---|---|
-| `/posts/stats` | `get_post_stats` | Like, comment and view counts for up to 20 posts in one call. 1 credit. | `ids` required |
-| `/posts/{post}` | `get_post` | One post or reel by shortcode, id or URL. 1 credit. |  |
-| `/posts/{post}/comments` | `get_comments` | Comments on a post. 1 credit a page. Page size about 15. | `sort` (top, newest) |
-| `/posts/{post}/likers` | `get_post_likers` | Accounts that liked a post. 1 credit a page. Page size about 100. |  |
-| `/comments/{comment}/replies` | `get_comment_replies` | Replies to a comment. 1 credit a page. | `post` required |
-| `/comments/{comment}/likers` | `get_comment_likers` | Accounts that liked a comment. 1 credit a page. |  |
-| `/stories/{story}` | `get_story` | One story by id. 1 credit. |  |
-| `/highlights/{highlight}` | `get_highlight_stories` | The stories inside a highlight. 1 credit a page. |  |
+| `/instagram/posts/stats` | `get_post_stats` | Like, comment and view counts for up to 20 posts in one call. 1 credit. | `ids` required |
+| `/instagram/posts/{post}` | `get_post` | One post or reel by shortcode, id or URL. 1 credit. |  |
+| `/instagram/posts/{post}/comments` | `get_comments` | Comments on a post. 1 credit a page. Page size about 15. | `sort` (top, newest) |
+| `/instagram/posts/{post}/likers` | `get_post_likers` | Accounts that liked a post. 1 credit a page. Page size about 100. |  |
+| `/instagram/comments/{comment}/replies` | `get_comment_replies` | Replies to a comment. 1 credit a page. | `post` required |
+| `/instagram/comments/{comment}/likers` | `get_comment_likers` | Accounts that liked a comment. 1 credit a page. |  |
+| `/instagram/stories/{story}` | `get_story` | One story by id. 1 credit. |  |
+| `/instagram/highlights/{highlight}` | `get_highlight_stories` | The stories inside a highlight. 1 credit a page. |  |
 
 ## Instagram: hashtags, places, audio
 
 | Route | MCP tool | What it returns | Other parameters |
 |---|---|---|---|
-| `/search/hashtags` | `search_hashtags` | Find hashtags. 1 credit a page. | `q` required |
-| `/search/places` | `search_places` | Find places by name or near a point. 1 credit a page. | `q`, `lat`, `lng` |
-| `/search/audio` | `search_audio` | Find songs and original audio. 1 credit a page. | `q` required |
-| `/hashtags/{tag}` | `get_hashtag` | A hashtag and its post count. 1 credit. |  |
-| `/hashtags/{tag}/posts` | `get_hashtag_posts` | Top posts for a hashtag. 1 credit a page. |  |
-| `/places/{place}` | `get_place` | A place: name, category, address, contact. 1 credit. |  |
-| `/places/{place}/posts` | `get_place_posts` | Top or recent posts tagged at a place. 1 credit a page. | `sort` (top, recent) |
-| `/audio/trending` | `get_trending_audio` | Trending audio on Reels. 1 credit a page. |  |
-| `/audio/{audio}` | `get_audio` | A song or original audio. 1 credit. |  |
-| `/audio/{audio}/reels` | `get_audio_reels` | Reels that use an audio. 1 credit a page. |  |
+| `/instagram/search/hashtags` | `search_hashtags` | Find hashtags. 1 credit a page. | `q` required |
+| `/instagram/search/places` | `search_places` | Find places by name or near a point. 1 credit a page. | `q`, `lat`, `lng` |
+| `/instagram/search/audio` | `search_audio` | Find songs and original audio. 1 credit a page. | `q` required |
+| `/instagram/hashtags/{tag}` | `get_hashtag` | A hashtag and its post count. 1 credit. |  |
+| `/instagram/hashtags/{tag}/posts` | `get_hashtag_posts` | Top posts for a hashtag. 1 credit a page. |  |
+| `/instagram/places/{place}` | `get_place` | A place: name, category, address, contact. 1 credit. |  |
+| `/instagram/places/{place}/posts` | `get_place_posts` | Top or recent posts tagged at a place. 1 credit a page. | `sort` (top, recent) |
+| `/instagram/audio/trending` | `get_trending_audio` | Trending audio on Reels. 1 credit a page. |  |
+| `/instagram/audio/{audio}` | `get_audio` | A song or original audio. 1 credit. |  |
+| `/instagram/audio/{audio}/reels` | `get_audio_reels` | Reels that use an audio. 1 credit a page. |  |
 
 ## TikTok
 
@@ -81,7 +81,7 @@ Cost: 1 credit per successful call or page unless marked free. +1 credit when a 
 
 | Route | MCP tool | What it returns | Other parameters |
 |---|---|---|---|
-| `/resolve` | `resolve_instagram_url` | Instagram URL to type, ids and the next tool to call (free) | `url` required |
+| `/instagram/resolve` | `resolve_instagram_url` | Instagram URL to type, ids and the next tool to call (free) | `url` required |
 | `/status` | `(none)` | Service status (no key) |  |
 | `/account` | `get_balance` | Your balance and limits (free) |  |
 

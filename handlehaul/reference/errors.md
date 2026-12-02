@@ -56,7 +56,7 @@ Through MCP, the same code and message come back as a tool error.
 ```bash
 # Minimal retry loop for scripts
 for i in 1 2 3; do
-  code=$(curl -s -o out.json -w "%{http_code}" "https://api.handlehaul.com/v1/users/instagram" \
+  code=$(curl -s -o out.json -w "%{http_code}" "https://api.handlehaul.com/v1/instagram/users/instagram" \
     -H "X-Api-Key: $HANDLEHAUL_API_KEY")
   case "$code" in
     429|502|503|504) sleep $((i * i + RANDOM % 2)) ;;
