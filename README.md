@@ -1,3 +1,5 @@
+<a href="https://handlehaul.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/handlehaul/handlehaul-skill/main/.github/assets/logo-on-dark.png"><img src="https://raw.githubusercontent.com/handlehaul/handlehaul-skill/main/.github/assets/logo.png" alt="HandleHaul" width="233" height="48"></picture></a>
+
 # HandleHaul skill for Claude
 
 An [Agent Skill](https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview) that teaches Claude how to use the [HandleHaul API](https://api.handlehaul.com/docs) for public Instagram and TikTok data: which endpoint answers which question, what each call costs, how to paginate and how to handle errors.
