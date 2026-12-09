@@ -78,7 +78,7 @@ List responses carry `pagination.next_cursor`, `pagination.has_more` and `pagina
 
 ## Follow lists: read the meta
 
-- `meta.order` is `"newest_first"` (guaranteed) or `"unspecified"` on the rare call where only another order was available. If it is `unspecified`, do not describe positions as recency. Pass `strict_order: true` to get a free `503 order_unavailable` instead, and retry shortly.
+- `meta.order` is `"newest_first"` or `"unspecified"` on the rare call where only another order was available. If it is `unspecified`, do not describe positions as recency. `strict_order: true` always asks for newest first; if no newest-first list is available you get `meta.order: "unspecified"` or `503 order_unavailable`. Check `meta.order` and retry shortly.
 - `meta.list_hidden: true` means the account hides that list: the page is empty, the list is not. Say the list is hidden, not that it is empty.
 - TikTok follower and following lists are not documented as newest first. Do not claim recency for them.
 

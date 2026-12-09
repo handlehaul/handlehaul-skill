@@ -88,7 +88,7 @@ There is no transcript endpoint for Instagram Reels. Offer the caption from `get
 
 1. `get_profile` once to confirm the account is public and get the numeric `id`. If it answers `private_account`, stop: the list is not available.
 2. `get_following` (`/instagram/users/{id}/following`): about 200 accounts a page, position 1 = most recent follow. Or `get_followers` (`/instagram/users/{id}/followers`): up to 25 a page, newest follower first.
-3. Read `meta.order`. Only describe positions as recency when it is `"newest_first"`. For a job where order matters, pass `strict_order: true` (`?strict_order=true`): you get a free `503 order_unavailable` instead of an out-of-order list, and can retry shortly.
+3. Read `meta.order`. Only describe positions as recency when it is `"newest_first"`. For a job where order matters, pass `strict_order: true` (`?strict_order=true`): it always asks for newest first, and if no newest-first list is available you get `meta.order: "unspecified"` or `503 order_unavailable`. Check `meta.order` and retry shortly.
 4. Read `meta.list_hidden`. If `true`, the account hides that list: say so, do not report it as empty.
 5. Page only as far as needed: the newest rows are on page one. The 50 newest followers = 2 pages; the 200 most recent follows = 1 page.
 
