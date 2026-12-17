@@ -74,7 +74,7 @@ Beta notes:
 - Reddit list routes return one page of up to 100 rows (`limit`, default 25, same price at any limit); `pagination.next_cursor` is always `null`. `time` works only with `sort=top`.
 - YouTube channel videos and playlists are one page; YouTube comments, replies and search, X posts, Telegram, Bluesky and Pinterest lists page with `cursor`.
 - A link used as a path segment (a YouTube, X or Reddit URL) must be URL-encoded.
-- Every beta route also takes `raw=true` (the platform's own JSON in `data`, same price) and `fresh=true`.
+- Every beta route takes `fresh=true`. Beta routes always answer in HandleHaul's own fields (`raw=true` is ignored there).
 - HandleHaul has no follower or following route for YouTube, Reddit, X, Telegram or Pinterest; on Bluesky it has followers only. Say so rather than guessing.
 - Per-platform docs: `https://api.handlehaul.com/docs/youtube-api` (and `/docs/reddit-api`, `/docs/x-api`, `/docs/telegram-api`, `/docs/bluesky-api`, `/docs/pinterest-api`).
 
