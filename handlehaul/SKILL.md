@@ -1,15 +1,15 @@
 ---
 name: handlehaul
-description: Fetches public Instagram and TikTok data through the HandleHaul API or its hosted MCP server, and picks the right endpoint for the question. Use when the user asks about public social accounts or content - viral research by hashtag, sound or keyword, creator vetting and engagement rates, TikTok transcripts turned into scripts, who an Instagram account followed or was followed by most recently, or mining comments for themes, questions and objections. Covers cost per call, pagination and error handling.
+description: Fetches public social media data through the HandleHaul API or its hosted MCP server - Instagram and TikTok, plus YouTube, Reddit, X (Twitter), Telegram, Bluesky and Pinterest in beta - and picks the right endpoint for the question. Use when the user asks about public social accounts or content - viral research by hashtag, sound or keyword, creator vetting and engagement rates, TikTok or YouTube transcripts turned into scripts or summaries, who an Instagram account followed or was followed by most recently, subreddit and Reddit thread research, X posts, Telegram channel posts, or mining comments for themes, questions and objections. Covers cost per call, pagination and error handling.
 ---
 
-# HandleHaul: public Instagram and TikTok data
+# HandleHaul: public social media data
 
-HandleHaul turns a handle into public social data as JSON. Use it through the **MCP tools** if they are connected (tool names like `get_following`, `tiktok_get_transcript`), otherwise through the **REST API** with curl.
+HandleHaul is one API for public social media data: it turns a handle into JSON. Instagram (36 endpoints) and TikTok (19) are generally available. YouTube (8), Reddit (5), X (3), Telegram (1), Bluesky (3) and Pinterest (2) are in beta: same key, same response envelope, same credits, and routes and fields stable enough to build on (fields may still be added). Use it through the **MCP tools** if they are connected (tool names like `get_following`, `tiktok_get_transcript`, `youtube_get_transcript`, `reddit_search`), otherwise through the **REST API** with curl.
 
 - REST base URL: `https://api.handlehaul.com/v1`, header `X-Api-Key: $HANDLEHAUL_API_KEY`
 - MCP server: `https://api.handlehaul.com/mcp` (same key, same price)
-- Keys: `kd_live_…` is billed; `kd_test_…` returns free sample data (`meta.sandbox: true`). Say so if the user is on a test key: the numbers are not real.
+- Keys: `hh_live_…` is billed; `hh_test_…` returns free sample data (`meta.sandbox: true`). Say so if the user is on a test key: the numbers are not real.
 - Docs: `https://api.handlehaul.com/docs` (add `.md` to any docs URL for Markdown). OpenAPI: `https://api.handlehaul.com/openapi.json`
 
 Never print, log or echo the API key. Read it from `HANDLEHAUL_API_KEY`.
@@ -19,7 +19,7 @@ Never print, log or echo the API key. Read it from `HANDLEHAUL_API_KEY`.
 1. **Public data only.** Private accounts answer `403 private_account` (free). Do not try to work around it.
 2. **Acceptable use.** No stalking, harassment, doxxing, monitoring a private individual who would not expect it, spam or building personal-data databases. Decline those requests. Brand, competitor and creator research, analytics and the user's own product features are fine. Policy: `https://api.handlehaul.com/docs/acceptable-use`.
 3. **Every successful call or page costs 1 credit.** Plan the smallest number of calls that answers the question, and tell the user the estimate before jobs over about 20 calls.
-4. **Use numeric ids after the first lookup.** On user and list endpoints, a username HandleHaul has to look up adds 1 credit (`meta.lookup_credits`). Call the profile once, keep `id`, pass the id afterwards.
+4. **Use numeric ids after the first lookup.** On Instagram and TikTok user and list endpoints, a username HandleHaul has to look up adds 1 credit (`meta.lookup_credits`). Call the profile once, keep `id`, pass the id afterwards.
 5. **No follow dates exist.** Instagram does not share when a follow happened. Lists give order (position 1 = newest), never a timestamp.
 6. **Never call a row missing from one page an unfollow.** A page can occasionally be one row short. Confirm over several calls before saying anyone unfollowed.
 7. **Report cost.** Every response has `meta.credits_charged` and `meta.credits_remaining`. Sum `credits_charged` and mention the total at the end of multi-call work.
@@ -42,11 +42,45 @@ Never print, log or echo the API key. Read it from `HANDLEHAUL_API_KEY`.
 | Keyword search on TikTok | `tiktok_search` (`type`: top, users, videos, photo, live, music; `region`) | `GET /tiktok/search?q=&type=&region=` |
 | TikTok video to text | `tiktok_get_transcript` | `GET /tiktok/post/transcript?url=` or `/tiktok/posts/{post}/transcript` |
 | An Instagram link to ids | `resolve_instagram_url` (free) | `GET /instagram/resolve?url=` (free) |
+| Does @a follow @b? | `search_following` | `GET /instagram/users/{user}/following/search?q=` |
+| All likers of a post at once (up to ~1,000) | `get_all_post_likers` | `GET /instagram/posts/{post}/likers/all` |
+| Instagram posts and reels for a keyword | `search_posts` | `GET /instagram/search/posts?q=` |
+| Embed data, or where an instagram.com/s/ link points | `get_post_embed` | `GET /instagram/oembed?url=` |
 | Balance, limits, key usage | `get_balance` (free) | `GET /account` (free) |
+
+### Beta platforms
+
+| Question | MCP tool | REST |
+|---|---|---|
+| YouTube channel stats (subscribers, views, video count) | `youtube_get_channel` | `GET /youtube/channels/{channel}` (@handle, UC… id or URL) |
+| A channel's latest videos or Shorts | `youtube_get_channel_videos` | `GET /youtube/channels/{channel}/videos?type=videos\|shorts` (one page) |
+| One YouTube video's details and counts | `youtube_get_video` | `GET /youtube/videos/{video}` |
+| YouTube video to text | `youtube_get_transcript` | `GET /youtube/videos/{video}/transcript?lang=` |
+| YouTube comments and replies | `youtube_get_comments`, `youtube_get_comment_replies` | `GET /youtube/videos/{video}/comments?sort=top\|newest`, `/comments/{comment}/replies` |
+| Videos in a playlist / keyword search on YouTube | `youtube_get_playlist`, `youtube_search` | `GET /youtube/playlists/{playlist}`, `/youtube/search?q=&type=video\|channel\|playlist` |
+| What a subreddit is about, its size | `reddit_get_subreddit` | `GET /reddit/subreddits/{subreddit}` |
+| Hot / new / top / rising posts in a subreddit | `reddit_get_subreddit_posts` | `GET /reddit/subreddits/{subreddit}/posts?sort=&time=&limit=` |
+| A Reddit thread's comments | `reddit_get_post_comments` | `GET /reddit/subreddits/{subreddit}/posts/{post}/comments?limit=` |
+| Reddit posts about a keyword | `reddit_search` | `GET /reddit/search?q=&limit=` |
+| A Reddit account's karma and age | `reddit_get_user` | `GET /reddit/users/{username}` |
+| X (Twitter) profile and exact counts | `x_get_user` | `GET /x/users/{username}` |
+| An X account's latest posts / one X post | `x_get_user_posts`, `x_get_post` | `GET /x/users/{username}/posts`, `/x/posts/{post}` |
+| Posts of a public Telegram channel | `telegram_get_channel_posts` | `GET /telegram/channels/{channel}/posts` |
+| Bluesky profile, posts, followers | `bluesky_get_user`, `bluesky_get_user_posts`, `bluesky_get_user_followers` | `GET /bluesky/users/{user}`, `/posts`, `/followers` |
+| Pinterest profile / pins for a keyword | `pinterest_get_user`, `pinterest_search` | `GET /pinterest/users/{username}`, `/pinterest/search?q=` |
+
+Beta notes:
+
+- Reddit list routes return one page of up to 100 rows (`limit`, default 25, same price at any limit); `pagination.next_cursor` is always `null`. `time` works only with `sort=top`.
+- YouTube channel videos and playlists are one page; YouTube comments, replies and search, X posts, Telegram, Bluesky and Pinterest lists page with `cursor`.
+- A link used as a path segment (a YouTube, X or Reddit URL) must be URL-encoded.
+- Every beta route also takes `raw=true` (the platform's own JSON in `data`, same price) and `fresh=true`.
+- HandleHaul has no follower or following route for YouTube, Reddit, X, Telegram or Pinterest; on Bluesky it has followers only. Say so rather than guessing.
+- Per-platform docs: `https://api.handlehaul.com/docs/youtube-api` (and `/docs/reddit-api`, `/docs/x-api`, `/docs/telegram-api`, `/docs/bluesky-api`, `/docs/pinterest-api`).
 
 The full endpoint list with page sizes is in [reference/endpoints.md](reference/endpoints.md). Workflows for the five common jobs are in [reference/recipes.md](reference/recipes.md). Error codes and retry rules are in [reference/errors.md](reference/errors.md).
 
-There is no transcript endpoint for Instagram Reels. If asked, say so and offer the reel's caption (`get_post`) instead.
+There is no transcript endpoint for Instagram Reels. If asked, say so and offer the reel's caption (`get_post`) instead. TikTok and YouTube videos do have transcripts.
 
 ## Calling the REST API
 
@@ -84,11 +118,11 @@ List responses carry `pagination.next_cursor`, `pagination.has_more` and `pagina
 
 ## Cost and caching
 
-- 1 credit per successful call or page. Cache hits, errors, `429` answers and sandbox calls cost 0. `resolve` and `account` are always free.
+- 1 credit per successful call or page, on every platform, beta included. Cache hits, errors, `429` answers and sandbox calls cost 0. `resolve` and `account` are always free.
 - `fresh: true` skips the cache and always charges. Use it only when the user needs data from this minute.
 - A TikTok transcript for a video without captions still costs 1 credit and returns `available: false`.
 - Before a large job, check the balance (`get_balance` / `GET /account`) and state the estimate: "about 12 pages, 12 credits".
-- Prices: `https://handlehaul.com/pricing`.
+- Plans, or pay as you go from $20 at $2.50 per 1,000 calls ($2.00 per 1,000 for extra credits on a plan); credits are kept until used. Prices: `https://handlehaul.com/pricing`.
 
 ## Errors in one line each
 

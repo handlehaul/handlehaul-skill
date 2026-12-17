@@ -2,13 +2,14 @@
 
 # HandleHaul skill for Claude
 
-An [Agent Skill](https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview) that teaches Claude how to use the [HandleHaul API](https://api.handlehaul.com/docs) for public Instagram and TikTok data: which endpoint answers which question, what each call costs, how to paginate and how to handle errors.
+An [Agent Skill](https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview) that teaches Claude how to use the [HandleHaul API](https://api.handlehaul.com/docs), one API for public social media data: which endpoint answers which question, what each call costs, how to paginate and how to handle errors. It covers all 77 endpoints: Instagram (36) and TikTok (19), generally available, and YouTube (8), Reddit (5), X (3), Telegram (1), Bluesky (3) and Pinterest (2) in beta.
 
 With the skill installed, Claude knows to:
 
 - **Research what's going viral** by TikTok hashtag, sound or keyword, or Instagram hashtag and trending Reels audio, and rank the results by engagement.
 - **Vet creators**: profile, recent reels and posts, median engagement, posting cadence, account age and country.
-- **Turn TikTok transcripts into scripts**, using timed segments to find the hook, setup and payoff.
+- **Turn TikTok and YouTube transcripts into scripts or summaries**, using timed segments to find the hook, setup and payoff.
+- **Research Reddit, X, Telegram, Bluesky and Pinterest** (beta): subreddit posts and threads, X profiles and posts, Telegram channel posts, Bluesky profiles and Pinterest pins.
 - **Read follower and following lists newest first** on Instagram, check `meta.order`, and never call a single missing row an unfollow.
 - **Mine comments** for recurring questions, objections and requests.
 - **Spend carefully**: numeric ids instead of usernames, only the pages it needs, an estimate before large jobs and a total at the end.
@@ -18,7 +19,7 @@ The skill works with either route to the API:
 - the hosted **MCP server** at `https://api.handlehaul.com/mcp` (setup: [handlehaul-mcp](https://github.com/handlehaul/handlehaul-mcp)), or
 - the **REST API** with curl, using `HANDLEHAUL_API_KEY` from the environment.
 
-You need a HandleHaul API key: <https://api.handlehaul.com/signup>. A `kd_test_…` sandbox key returns free sample data for trying things out. Each successful call costs 1 credit; see <https://handlehaul.com/pricing>.
+You need a HandleHaul API key: <https://api.handlehaul.com/signup> (email code or Google). An `hh_test_…` sandbox key returns sample data at no cost for trying things out. Each successful call costs 1 credit on every platform; failed calls and cache hits are free. Plans, or pay as you go from $20 at $2.50 per 1,000 calls; see <https://handlehaul.com/pricing>.
 
 ## Contents
 
@@ -48,7 +49,7 @@ cp -R handlehaul-skill/handlehaul ~/.claude/skills/
 Or into a project's `.claude/skills/` folder to share it with everyone working in that repository. Then set your key:
 
 ```bash
-export HANDLEHAUL_API_KEY=kd_live_your_key
+export HANDLEHAUL_API_KEY=hh_live_your_key
 ```
 
 For tool calls instead of curl, also connect the MCP server:
@@ -84,6 +85,8 @@ Upload the same folder through the Skills API and attach it to requests that use
 > *"Vet @natgeo on Instagram: median engagement on the last 12 reels and how often they post."*
 
 > *"Who did @nasa follow most recently? Just the first page."*
+
+> *"What were the top posts in r/espresso this week, and what do the comments on the top one complain about?"*
 
 ## Rules the skill follows
 

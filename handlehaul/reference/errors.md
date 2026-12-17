@@ -29,7 +29,7 @@ Through MCP, the same code and message come back as a tool error.
 | 402 | `insufficient_credits` | Out of credits. Stop and tell the user to buy a pack. |
 | 402 | `promo_limit` | Free live test calls only cover the first 5 pages of a list. Stop and tell the user. |
 | 403 | `private_account` | The account is private. Report it; the API only covers public accounts. |
-| 403 | `account_not_approved` | Account still in review. Sandbox (`kd_test_`) keys work meanwhile. |
+| 403 | `account_not_approved` | Account still in review. Sandbox (`hh_test_`) keys work meanwhile. |
 | 403 | `account_suspended`, `account_closed`, `account_rejected` | Stop. The user should contact support@handlehaul.com. |
 | 403 | `ip_not_allowed` | The key has an IP allowlist that excludes this machine. |
 | 403 | `purchase_locked` | Dashboard purchase rule; not an API-call problem. |

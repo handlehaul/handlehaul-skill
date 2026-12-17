@@ -2,9 +2,11 @@
 
 Generated from `https://api.handlehaul.com/openapi.json`. Base URL `https://api.handlehaul.com/v1`, header `X-Api-Key`. All routes are `GET`.
 
-Every route also takes `fresh=true` (skip the cache, always billed). List routes take `cursor`. Instagram user routes take `by=username|id`. TikTok routes take `raw=true` (TikTok's own JSON in `data`, same price).
+Every route also takes `fresh=true` (skip the cache, always billed). List routes take `cursor` (except Reddit lists and one-page YouTube lists). Instagram user routes take `by=username|id`. TikTok and beta routes take `raw=true` (the platform's own JSON in `data`, same price).
 
-Cost: 1 credit per successful call or page unless marked free. +1 credit when a username has to be looked up (`meta.lookup_credits`); numeric ids and TikTok secUids never pay it.
+Instagram (36 endpoints) and TikTok (19) are generally available. YouTube, Reddit, X, Telegram, Bluesky and Pinterest are in beta: same key, envelope and credits; fields may still be added.
+
+Cost: 1 credit per successful call or page unless marked free. On Instagram and TikTok, +1 credit when a username has to be looked up (`meta.lookup_credits`); numeric ids and TikTok secUids never pay it.
 
 ## Instagram: accounts
 
@@ -24,6 +26,7 @@ Cost: 1 credit per successful call or page unless marked free. +1 credit when a 
 | `/instagram/users/{user}/highlights` | `get_highlights` | Story highlights of an account. 1 credit a page. |  |
 | `/instagram/users/{user}/account-details` | `get_account_details` | When the account joined, its country and username changes. 1 credit. |  |
 | `/instagram/users/{user}/related` | `get_similar_accounts` | Accounts similar to this one. 1 credit a page. Page size up to about 80. |  |
+| `/instagram/users/{user}/following/search` | `search_following` | Search inside the accounts a user follows (does A follow B?). 1 credit a page, usually one page. | `q` required |
 
 ## Instagram: posts, comments, stories, highlights
 
@@ -33,6 +36,8 @@ Cost: 1 credit per successful call or page unless marked free. +1 credit when a 
 | `/instagram/posts/{post}` | `get_post` | One post or reel by shortcode, id or URL. 1 credit. |  |
 | `/instagram/posts/{post}/comments` | `get_comments` | Comments on a post. 1 credit a page. Page size about 15. | `sort` (top, newest) |
 | `/instagram/posts/{post}/likers` | `get_post_likers` | Accounts that liked a post. 1 credit a page. Page size about 100. |  |
+| `/instagram/posts/{post}/likers/all` | `get_all_post_likers` | Up to about 1,000 accounts that liked a post, in one call. 1 credit. |  |
+| `/instagram/oembed` | `get_post_embed` | Embed data for a post or reel URL (oEmbed), or what an instagram.com/s/ share link points to. 1 credit. | `url` required |
 | `/instagram/comments/{comment}/replies` | `get_comment_replies` | Replies to a comment. 1 credit a page. | `post` required |
 | `/instagram/comments/{comment}/likers` | `get_comment_likers` | Accounts that liked a comment. 1 credit a page. |  |
 | `/instagram/stories/{story}` | `get_story` | One story by id. 1 credit. |  |
@@ -45,6 +50,7 @@ Cost: 1 credit per successful call or page unless marked free. +1 credit when a 
 | `/instagram/search/hashtags` | `search_hashtags` | Find hashtags. 1 credit a page. | `q` required |
 | `/instagram/search/places` | `search_places` | Find places by name or near a point. 1 credit a page. | `q`, `lat`, `lng` |
 | `/instagram/search/audio` | `search_audio` | Find songs and original audio. 1 credit a page. | `q` required |
+| `/instagram/search/posts` | `search_posts` | Posts and reels for a keyword (Instagram top search results). 1 credit a page. Page size about 10. | `q` required |
 | `/instagram/hashtags/{tag}` | `get_hashtag` | A hashtag and its post count. 1 credit. |  |
 | `/instagram/hashtags/{tag}/posts` | `get_hashtag_posts` | Top posts for a hashtag. 1 credit a page. |  |
 | `/instagram/places/{place}` | `get_place` | A place: name, category, address, contact. 1 credit. |  |
@@ -76,6 +82,54 @@ Cost: 1 credit per successful call or page unless marked free. +1 credit when a 
 | `/tiktok/hashtags/{tag}/posts` | `tiktok_get_hashtag_posts` | Posts under a TikTok hashtag. 1 credit a page. Page size up to 30. |  |
 | `/tiktok/search` | `tiktok_search` | Search TikTok: top videos, users, videos, photo posts, live streams or sounds. 1 credit a page. Page size about 10 to 12. | `q` required, `type` (top, users, videos, photo, live, music), `region` |
 | `/tiktok/post/transcript` | `tiktok_get_transcript` | Transcript of a TikTok video, by url or id in the query. Same as /tiktok/posts/{post}/transcript. 1 credit. | `url`, `id`, `lang` |
+
+## YouTube (beta)
+
+`{channel}`: @handle, UC… channel id or youtube.com channel URL. `{video}`: 11-character id or a watch, youtu.be, /shorts/ or /embed/ link. `{playlist}`: PL…/UU… id or a URL with `list=`. URLs must be URL-encoded.
+
+| Route | MCP tool | What it returns | Other parameters |
+|---|---|---|---|
+| `/youtube/channels/{channel}` | `youtube_get_channel` | Channel: title, handle, description, subscriber, view and video counts, avatar and banner. 1 credit. |  |
+| `/youtube/channels/{channel}/videos` | `youtube_get_channel_videos` | Latest videos (about 30) or Shorts (up to about 48), newest first, one page. 1 credit. | `type` (videos, shorts) |
+| `/youtube/playlists/{playlist}` | `youtube_get_playlist` | Videos in a playlist, up to 50, one page. 1 credit. |  |
+| `/youtube/videos/{video}` | `youtube_get_video` | One video or Short: title, description, date, duration, tags and counts. 1 credit. |  |
+| `/youtube/videos/{video}/comments` | `youtube_get_comments` | Comments, top or newest first. 1 credit a page. Page size about 20. | `sort` (top, newest) |
+| `/youtube/videos/{video}/comments/{comment}/replies` | `youtube_get_comment_replies` | Replies to a comment, oldest first. 1 credit a page. Page size about 10 on the first page. |  |
+| `/youtube/videos/{video}/transcript` | `youtube_get_transcript` | Transcript from the video's captions, with timed segments. 1 credit. | `lang` |
+| `/youtube/search` | `youtube_search` | Search videos, channels or playlists. 1 credit a page. Page size 20. | `q` required, `type` (video, channel, playlist) |
+
+## Reddit (beta)
+
+`{subreddit}`: `python`, `r/python` or a reddit.com/r/ link. `{post}`: id (`1m4k2ab` or `t3_1m4k2ab`) or post link. `{username}`: `spez`, `u/spez` or a profile link. List routes return one page of up to 100 rows; `pagination.next_cursor` is always `null`.
+
+| Route | MCP tool | What it returns | Other parameters |
+|---|---|---|---|
+| `/reddit/subreddits/{subreddit}` | `reddit_get_subreddit` | Name, id, description, weekly visitors and weekly contributions. 1 credit. |  |
+| `/reddit/subreddits/{subreddit}/posts` | `reddit_get_subreddit_posts` | Posts: hot, new, top or rising. 1 credit. | `sort` (hot, new, top, rising), `time` (hour, day, week, month, year, all; with top), `limit` (1 to 100, default 25) |
+| `/reddit/subreddits/{subreddit}/posts/{post}/comments` | `reddit_get_post_comments` | Comments on a post, replies included. 1 credit. | `limit` (1 to 100, default 25) |
+| `/reddit/users/{username}` | `reddit_get_user` | Post and comment karma, cake day and avatar. 1 credit. |  |
+| `/reddit/search` | `reddit_search` | Posts for a keyword. 1 credit. | `q` required, `limit` (1 to 100, default 25) |
+
+## X (beta)
+
+`{username}`: with or without @, or an x.com profile link. `{post}`: numeric id or an x.com/…/status/… link (URL-encoded).
+
+| Route | MCP tool | What it returns | Other parameters |
+|---|---|---|---|
+| `/x/users/{username}` | `x_get_user` | Profile: name, bio, verification and exact follower, following and post counts. 1 credit. |  |
+| `/x/users/{username}/posts` | `x_get_user_posts` | Latest posts and reposts, with likes, views, media and links. 1 credit a page. Page size about 20, up to 100. |  |
+| `/x/posts/{post}` | `x_get_post` | One post: full text, author, counts, media, and the post it quotes or reposts. 1 credit. |  |
+
+## Telegram, Bluesky, Pinterest (beta)
+
+| Route | MCP tool | What it returns | Other parameters |
+|---|---|---|---|
+| `/telegram/channels/{channel}/posts` | `telegram_get_channel_posts` | Posts of a public channel (username, @username or t.me link), newest first: text, date and views. 1 credit a page. Page size about 20. |  |
+| `/bluesky/users/{user}` | `bluesky_get_user` | Profile (handle, did:plc id or bsky.app link): name, bio, avatar and follower, following and post counts. 1 credit. |  |
+| `/bluesky/users/{user}/posts` | `bluesky_get_user_posts` | Posts and reposts, newest first. 1 credit a page. Page size up to 100. |  |
+| `/bluesky/users/{user}/followers` | `bluesky_get_user_followers` | Followers. 1 credit a page. Page size up to 100. |  |
+| `/pinterest/users/{username}` | `pinterest_get_user` | Profile: name, bio, website and follower, board and pin counts. 1 credit. |  |
+| `/pinterest/search` | `pinterest_search` | Pins for a keyword, with full-size images. 1 credit a page. Page size about 20. | `q` required |
 
 ## Utilities
 
