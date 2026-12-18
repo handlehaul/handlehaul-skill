@@ -1,11 +1,11 @@
 ---
 name: handlehaul
-description: Fetches public social media data through the HandleHaul API or its hosted MCP server - Instagram and TikTok, plus YouTube, Reddit, X (Twitter), Telegram, Bluesky and Pinterest in beta - and picks the right endpoint for the question. Use when the user asks about public social accounts or content - viral research by hashtag, sound or keyword, creator vetting and engagement rates, TikTok or YouTube transcripts turned into scripts or summaries, who an Instagram account followed or was followed by most recently, subreddit and Reddit thread research, X posts, Telegram channel posts, or mining comments for themes, questions and objections. Covers cost per call, pagination and error handling.
+description: Fetches public social media data through the HandleHaul API or its hosted MCP server - Instagram and TikTok, plus YouTube, Reddit, X (Twitter), Telegram, Bluesky, Pinterest, Threads, Twitch, Snapchat, Facebook, SoundCloud and Linktree in beta - and picks the right endpoint for the question. Use when the user asks about public social accounts or content - viral research by hashtag, sound or keyword, creator vetting and engagement rates, TikTok or YouTube transcripts turned into scripts or summaries, who an Instagram account followed or was followed by most recently, subreddit and Reddit thread research, X and Threads posts, Telegram channel posts, Twitch channels, Facebook Pages, a creator's Linktree links, or mining comments for themes, questions and objections. Covers cost per call, pagination and error handling.
 ---
 
 # HandleHaul: public social media data
 
-HandleHaul is one API for public social media data: it turns a handle into JSON. Instagram (36 endpoints) and TikTok (19) are generally available. YouTube (8), Reddit (5), X (3), Telegram (1), Bluesky (3) and Pinterest (2) are in beta: same key, same response envelope, same credits, and routes and fields stable enough to build on (fields may still be added). Use it through the **MCP tools** if they are connected (tool names like `get_following`, `tiktok_get_transcript`, `youtube_get_transcript`, `reddit_search`), otherwise through the **REST API** with curl.
+HandleHaul is one API for public social media data: it turns a handle into JSON. Instagram (41 endpoints) and TikTok (19) are generally available. YouTube (8), Reddit (5), X (3), Telegram (1), Bluesky (3), Pinterest (2), Threads (5), Twitch (2), Snapchat (2), Facebook (2), SoundCloud (1) and Linktree (1) are in beta: same key, same response envelope, same credits, and routes and fields stable enough to build on (fields may still be added). Use it through the **MCP tools** if they are connected (tool names like `get_following`, `tiktok_get_transcript`, `youtube_get_transcript`, `reddit_search`), otherwise through the **REST API** with curl.
 
 - REST base URL: `https://api.handlehaul.com/v1`, header `X-Api-Key: $HANDLEHAUL_API_KEY`
 - MCP server: `https://api.handlehaul.com/mcp` (same key, same price)
@@ -68,15 +68,26 @@ Never print, log or echo the API key. Read it from `HANDLEHAUL_API_KEY`.
 | Posts of a public Telegram channel | `telegram_get_channel_posts` | `GET /telegram/channels/{channel}/posts` |
 | Bluesky profile, posts, followers | `bluesky_get_user`, `bluesky_get_user_posts`, `bluesky_get_user_followers` | `GET /bluesky/users/{user}`, `/posts`, `/followers` |
 | Pinterest profile / pins for a keyword | `pinterest_get_user`, `pinterest_search` | `GET /pinterest/users/{username}`, `/pinterest/search?q=` |
+| Threads profile and exact follower count / an account's latest few posts | `threads_get_user`, `threads_get_user_posts` | `GET /threads/users/{username}`, `/posts` (latest 4 to 6, one page) |
+| One Threads post with its top replies | `threads_get_post` | `GET /threads/posts/{post}` (full threads.com link, URL-encoded) |
+| Threads posts or accounts for a keyword | `threads_search`, `threads_search_users` | `GET /threads/search?q=`, `/threads/search/users?q=` |
+| Twitch channel: followers, live now, recent videos and clips | `twitch_get_channel` | `GET /twitch/channels/{channel}` |
+| A Twitch channel's videos | `twitch_get_channel_videos` | `GET /twitch/channels/{channel}/videos?sort=newest\|views&type=archive\|highlight\|upload` |
+| Snapchat public profile / one Spotlight video | `snapchat_get_user`, `snapchat_get_spotlight` | `GET /snapchat/users/{username}`, `/snapchat/spotlight/{spotlight}` |
+| Facebook Page or profile details | `facebook_get_profile` | `GET /facebook/profiles/{profile}` (page name or link; not numeric ids or profile.php links) |
+| Facebook Pages by name, with the linked Instagram account | `facebook_search_pages` | `GET /facebook/search/pages?q=` |
+| SoundCloud profile and exact counts | `soundcloud_get_user` | `GET /soundcloud/users/{username}` |
+| Every link on a Linktree page | `linktree_get_user` | `GET /linktree/users/{username}` |
 
 Beta notes:
 
 - Reddit list routes return one page of up to 100 rows (`limit`, default 25, same price at any limit); `pagination.next_cursor` is always `null`. `time` works only with `sort=top`.
-- YouTube channel videos and playlists are one page; YouTube comments, replies and search, X posts, Telegram, Bluesky and Pinterest lists page with `cursor`.
-- A link used as a path segment (a YouTube, X or Reddit URL) must be URL-encoded.
+- YouTube channel videos and playlists, every Threads list (posts and both searches) and Facebook Page search are one page; YouTube comments, replies and search, X posts, Telegram, Bluesky, Pinterest and Twitch video lists page with `cursor`.
+- A link used as a path segment (a YouTube, X, Reddit, Threads or other profile or post URL) must be URL-encoded. A Threads post needs its full link; the post code alone is not enough.
 - Every beta route takes `fresh=true`. Beta routes always answer in HandleHaul's own fields (`raw=true` is ignored there).
-- HandleHaul has no follower or following route for YouTube, Reddit, X, Telegram or Pinterest; on Bluesky it has followers only. Say so rather than guessing.
-- Per-platform docs: `https://api.handlehaul.com/docs/youtube-api` (and `/docs/reddit-api`, `/docs/x-api`, `/docs/telegram-api`, `/docs/bluesky-api`, `/docs/pinterest-api`).
+- HandleHaul has no follower or following route for YouTube, Reddit, X, Telegram, Pinterest, Threads, Twitch, Snapchat, Facebook, SoundCloud or Linktree; on Bluesky it has followers only. Say so rather than guessing.
+- A Threads or Facebook account that does not exist can answer `502 upstream_unavailable` (free) with a message that it may not exist: retry once at most, then tell the user the account may not exist. A Snapchat username with no public profile answers a free `404`.
+- Per-platform docs: `https://api.handlehaul.com/docs/youtube-api` (and `/docs/reddit-api`, `/docs/x-api`, `/docs/telegram-api`, `/docs/bluesky-api`, `/docs/pinterest-api`, `/docs/threads-api`, `/docs/twitch-api`, `/docs/snapchat-api`, `/docs/facebook-api`, `/docs/soundcloud-api`, `/docs/linktree-api`).
 
 The full endpoint list with page sizes is in [reference/endpoints.md](reference/endpoints.md). Workflows for the five common jobs are in [reference/recipes.md](reference/recipes.md). Error codes and retry rules are in [reference/errors.md](reference/errors.md).
 

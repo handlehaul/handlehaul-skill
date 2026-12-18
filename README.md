@@ -2,14 +2,14 @@
 
 # HandleHaul skill for Claude
 
-An [Agent Skill](https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview) that teaches Claude how to use the [HandleHaul API](https://api.handlehaul.com/docs), one API for public social media data: which endpoint answers which question, what each call costs, how to paginate and how to handle errors. It covers all 77 endpoints: Instagram (36) and TikTok (19), generally available, and YouTube (8), Reddit (5), X (3), Telegram (1), Bluesky (3) and Pinterest (2) in beta.
+An [Agent Skill](https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview) that teaches Claude how to use the [HandleHaul API](https://api.handlehaul.com/docs), one API for public social media data: which endpoint answers which question, what each call costs, how to paginate and how to handle errors. It covers all 95 endpoints: Instagram (41) and TikTok (19), generally available, and YouTube (8), Reddit (5), X (3), Telegram (1), Bluesky (3), Pinterest (2), Threads (5), Twitch (2), Snapchat (2), Facebook (2), SoundCloud (1) and Linktree (1) in beta.
 
 With the skill installed, Claude knows to:
 
 - **Research what's going viral** by TikTok hashtag, sound or keyword, or Instagram hashtag and trending Reels audio, and rank the results by engagement.
 - **Vet creators**: profile, recent reels and posts, median engagement, posting cadence, account age and country.
 - **Turn TikTok and YouTube transcripts into scripts or summaries**, using timed segments to find the hook, setup and payoff.
-- **Research Reddit, X, Telegram, Bluesky and Pinterest** (beta): subreddit posts and threads, X profiles and posts, Telegram channel posts, Bluesky profiles and Pinterest pins.
+- **Research Reddit, X, Telegram, Bluesky, Pinterest, Threads, Twitch, Snapchat, Facebook, SoundCloud and Linktree** (beta): subreddit posts and threads, X and Threads profiles and posts, Telegram channel posts, Bluesky profiles, Pinterest pins, Twitch channels and videos, Snapchat profiles and Spotlight videos, Facebook Pages, SoundCloud profiles and Linktree links.
 - **Read follower and following lists newest first** on Instagram, check `meta.order`, and never call a single missing row an unfollow.
 - **Mine comments** for recurring questions, objections and requests.
 - **Spend carefully**: numeric ids instead of usernames, only the pages it needs, an estimate before large jobs and a total at the end.

@@ -2,9 +2,9 @@
 
 Generated from `https://api.handlehaul.com/openapi.json`. Base URL `https://api.handlehaul.com/v1`, header `X-Api-Key`. All routes are `GET`.
 
-Every route also takes `fresh=true` (skip the cache, always billed). List routes take `cursor` (except Reddit lists and one-page YouTube lists). Instagram user routes take `by=username|id`. TikTok routes take `raw=true` (TikTok's own JSON in `data`, same price); beta routes always answer in HandleHaul's fields.
+Every route also takes `fresh=true` (skip the cache, always billed). List routes take `cursor` (except Reddit lists and one-page lists: YouTube channel videos and playlists, Threads, Facebook Page search). Instagram user routes take `by=username|id`. TikTok routes take `raw=true` (TikTok's own JSON in `data`, same price); beta routes always answer in HandleHaul's fields.
 
-Instagram (36 endpoints) and TikTok (19) are generally available. YouTube, Reddit, X, Telegram, Bluesky and Pinterest are in beta: same key, envelope and credits; fields may still be added.
+Instagram (41 endpoints) and TikTok (19) are generally available. YouTube, Reddit, X, Telegram, Bluesky, Pinterest, Threads, Twitch, Snapchat, Facebook, SoundCloud and Linktree are in beta: same key, envelope and credits; fields may still be added.
 
 Cost: 1 credit per successful call or page unless marked free. On Instagram and TikTok, +1 credit when a username has to be looked up (`meta.lookup_credits`); numeric ids and TikTok secUids never pay it.
 
@@ -22,13 +22,14 @@ Cost: 1 credit per successful call or page unless marked free. On Instagram and 
 | `/instagram/users/{user}/reels` | `get_reels` | Reels of an account, newest first (or most viewed). 1 credit a page. Page size about 12. | `sort` (recent, views) |
 | `/instagram/users/{user}/tagged` | `get_tagged_posts` | Posts the account is tagged in. 1 credit a page. Page size about 12. |  |
 | `/instagram/users/{user}/reposts` | `get_reposts` | Posts the account reposted. 1 credit a page. Page size about 12. |  |
+| `/instagram/users/{user}/longform` | `get_longform_videos` | Long-form videos from the profile's Features tab (separate from posts and reels). Most accounts have none. 1 credit a page. |  |
 | `/instagram/users/{user}/stories` | `get_stories` | Live stories (last 24 hours). 1 credit a page. |  |
 | `/instagram/users/{user}/highlights` | `get_highlights` | Story highlights of an account. 1 credit a page. |  |
 | `/instagram/users/{user}/account-details` | `get_account_details` | When the account joined, its country and username changes. 1 credit. |  |
 | `/instagram/users/{user}/related` | `get_similar_accounts` | Accounts similar to this one. 1 credit a page. Page size up to about 80. |  |
 | `/instagram/users/{user}/following/search` | `search_following` | Search inside the accounts a user follows (does A follow B?). 1 credit a page, usually one page. | `q` required |
 
-## Instagram: posts, comments, stories, highlights
+## Instagram: posts, comments, stories, highlights, Add Yours
 
 | Route | MCP tool | What it returns | Other parameters |
 |---|---|---|---|
@@ -36,12 +37,16 @@ Cost: 1 credit per successful call or page unless marked free. On Instagram and 
 | `/instagram/posts/{post}` | `get_post` | One post or reel by shortcode, id or URL. 1 credit. |  |
 | `/instagram/posts/{post}/comments` | `get_comments` | Comments on a post. 1 credit a page. Page size about 15. | `sort` (top, newest) |
 | `/instagram/posts/{post}/likers` | `get_post_likers` | Accounts that liked a post. 1 credit a page. Page size about 100. |  |
+| `/instagram/posts/{post}/insights` | `get_post_insights` | Public insights for a post: likes, comments, type, creation time and whether it ran as a boosted ad. 1 credit. |  |
 | `/instagram/posts/{post}/likers/all` | `get_all_post_likers` | Up to about 1,000 accounts that liked a post, in one call. 1 credit. |  |
 | `/instagram/oembed` | `get_post_embed` | Embed data for a post or reel URL (oEmbed), or what an instagram.com/s/ share link points to. 1 credit. | `url` required |
 | `/instagram/comments/{comment}/replies` | `get_comment_replies` | Replies to a comment. 1 credit a page. | `post` required |
 | `/instagram/comments/{comment}/likers` | `get_comment_likers` | Accounts that liked a comment. 1 credit a page. |  |
 | `/instagram/stories/{story}` | `get_story` | One story by id. 1 credit. |  |
 | `/instagram/highlights/{highlight}` | `get_highlight_stories` | The stories inside a highlight. 1 credit a page. |  |
+| `/instagram/add-yours/{template}` | `get_add_yours_template` | An Add Yours prompt (its id is `add_yours.template_id` on a story): its author, the prompt text and its start time. 1 credit. |  |
+| `/instagram/add-yours/{template}/participants` | `get_add_yours_participants` | Accounts whose live story uses an Add Yours template. 1 credit a page. |  |
+| `/instagram/add-yours/{template}/stories` | `get_add_yours_stories` | The Add Yours stories of up to 20 participants, in one call. 1 credit. | `user_ids` required |
 
 ## Instagram: hashtags, places, audio
 
@@ -130,6 +135,33 @@ Cost: 1 credit per successful call or page unless marked free. On Instagram and 
 | `/bluesky/users/{user}/followers` | `bluesky_get_user_followers` | Followers. 1 credit a page. Page size up to 100. |  |
 | `/pinterest/users/{username}` | `pinterest_get_user` | Profile: name, bio, website and follower, board and pin counts. 1 credit. |  |
 | `/pinterest/search` | `pinterest_search` | Pins for a keyword, with full-size images. 1 credit a page. Page size about 20. | `q` required |
+
+## Threads (beta)
+
+`{username}`: with or without @, or a threads.com profile link. `{post}`: the full threads.com or threads.net post link, URL-encoded (a post code alone is not enough). A Threads account that does not exist can answer a free `502 upstream_unavailable` that says it may not exist.
+
+| Route | MCP tool | What it returns | Other parameters |
+|---|---|---|---|
+| `/threads/users/{username}` | `threads_get_user` | Profile: name, bio, bio links, avatar, verification, private flag and exact follower count. 1 credit. |  |
+| `/threads/users/{username}/posts` | `threads_get_user_posts` | The latest few posts (usually 4 to 6, no older pages), newest first: text, date, likes, replies, reposts, quotes, shares and media. 1 credit. |  |
+| `/threads/posts/{post}` | `threads_get_post` | One post with views, the author's follow-up posts in the thread and the top replies Threads shows first (up to about 30). 1 credit. |  |
+| `/threads/search` | `threads_search` | Posts for a keyword, in Threads' own order (not by date). 1 credit. Page size about 10, one page. | `q` required |
+| `/threads/search/users` | `threads_search_users` | Accounts by username or display name, with name, avatar and verification. 1 credit. Page size up to 10, one page. | `q` required |
+
+## Twitch, Snapchat, Facebook, SoundCloud, Linktree (beta)
+
+`{channel}`, `{username}`, `{profile}`: the name, or the platform's profile link (URL-encoded). `{spotlight}`: Spotlight id or snapchat.com/spotlight/ link. Facebook takes a Page or profile name, not a numeric id or profile.php link; a Facebook account that does not exist can answer a free `502 upstream_unavailable`. A Snapchat username with no public profile answers a free `404`.
+
+| Route | MCP tool | What it returns | Other parameters |
+|---|---|---|---|
+| `/twitch/channels/{channel}` | `twitch_get_channel` | Channel: bio, exact follower count, partner status, live stream now (title, game, viewers), last stream, social links, 10 latest past broadcasts, 5 latest clips, up to 10 top clips, similar channels. 1 credit. |  |
+| `/twitch/channels/{channel}/videos` | `twitch_get_channel_videos` | Past broadcasts, highlights and uploads: title, kind, date, duration, views, thumbnail, language and game. 1 credit a page. Page size 20. | `sort` (newest, views), `type` (archive, highlight, upload) |
+| `/snapchat/users/{username}` | `snapchat_get_user` | Public profile: name, bio, website, category, subscriber count, related accounts, and when Snapchat shows them, highlights and Spotlight videos. 1 credit. |  |
+| `/snapchat/spotlight/{spotlight}` | `snapchat_get_spotlight` | One Spotlight video: creator, caption, date, video file, views, likes, comments and shares. 1 credit. |  |
+| `/facebook/profiles/{profile}` | `facebook_get_profile` | Public Page or profile: name, category, verification, bio, intro lines, website, email, phone, address, followers (as Facebook rounds them), rating text and review count. 1 credit. |  |
+| `/facebook/search/pages` | `facebook_search_pages` | Pages by name: category, verification, exact like count and the linked Instagram account with its follower count. 1 credit. Page size up to 15, one page. | `q` required |
+| `/soundcloud/users/{username}` | `soundcloud_get_user` | Profile: name, bio, city, country, verification and exact follower, following, track, playlist and like counts. 1 credit. |  |
+| `/linktree/users/{username}` | `linktree_get_user` | Page: name, bio, avatar, every link in page order (title, URL, type) and the social links. 1 credit. |  |
 
 ## Utilities
 
