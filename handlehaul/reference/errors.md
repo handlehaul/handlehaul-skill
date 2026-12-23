@@ -41,7 +41,6 @@ Through MCP, the same code and message come back as a tool error.
 | 429 | `key_quota_exceeded` | The key hit its monthly credit cap. Stop; the user can raise the cap. |
 | 429 | `too_many_bad_keys` | Too many invalid keys from this address. Wait a minute and fix the key. |
 | 502 | `upstream_unavailable` | Temporary. Retry with backoff. On Threads and Facebook it can also mean the account does not exist (the message says it may not exist): retry once at most, then say so. |
-| 503 | `order_unavailable` | Only with `strict_order=true`: no newest-first list right now. Retry shortly, or call without `strict_order` and check `meta.order`. |
 | 503 | `service_busy` | At capacity. Retry after `Retry-After` (usually a few seconds). |
 | 503 | `platform_disabled` | That platform is not enabled. Do not retry. |
 | 504 | `upstream_timeout` | Temporary. Retry with backoff. |

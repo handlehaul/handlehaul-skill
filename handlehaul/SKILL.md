@@ -20,7 +20,7 @@ Never print, log or echo the API key. Read it from `HANDLEHAUL_API_KEY`.
 2. **Acceptable use.** No stalking, harassment, doxxing, monitoring a private individual who would not expect it, spam or building personal-data databases. Decline those requests. Brand, competitor and creator research, analytics and the user's own product features are fine. Policy: `https://api.handlehaul.com/docs/acceptable-use`.
 3. **Every successful call or page costs 1 credit.** Plan the smallest number of calls that answers the question, and tell the user the estimate before jobs over about 20 calls.
 4. **Use numeric ids after the first lookup.** On Instagram and TikTok user and list endpoints, a username HandleHaul has to look up adds 1 credit (`meta.lookup_credits`). Call the profile once, keep `id`, pass the id afterwards.
-5. **No follow dates exist.** Instagram does not share when a follow happened. Lists give order (position 1 = newest), never a timestamp.
+5. **No follow dates exist.** Instagram does not share when a follow happened. Lists never carry a timestamp, and their order is not promised.
 6. **Never call a row missing from one page an unfollow.** A page can occasionally be one row short. Confirm over several calls before saying anyone unfollowed.
 7. **Report cost.** Every response has `meta.credits_charged` and `meta.credits_remaining`. Sum `credits_charged` and mention the total at the end of multi-call work.
 
@@ -28,8 +28,8 @@ Never print, log or echo the API key. Read it from `HANDLEHAUL_API_KEY`.
 
 | Question | MCP tool | REST |
 |---|---|---|
-| Who did @x follow most recently? | `get_following` | `GET /instagram/users/{user}/following` (~200 a page, newest first) |
-| Who are @x's newest followers? | `get_followers` | `GET /instagram/users/{user}/followers` (up to 25 a page, newest first) |
+| Who does @x follow? | `get_following` | `GET /instagram/users/{user}/following` (~200 a page, no order promised) |
+| Who follows @x? | `get_followers` | `GET /instagram/users/{user}/followers` (up to 25 a page, no order promised) |
 | Profile, counts, is it public, numeric id | `get_profile` | `GET /instagram/users/{user}` |
 | Recent posts / reels with counts | `get_posts`, `get_reels` (`sort` recent or views) | `GET /instagram/users/{user}/posts`, `/reels?sort=views` |
 | Account age, country, username changes | `get_account_details` | `GET /instagram/users/{user}/account-details` |
@@ -116,14 +116,14 @@ Every success is `{ "data": ..., "pagination"?: {...}, "meta": {...} }`. Every e
 
 List responses carry `pagination.next_cursor`, `pagination.has_more` and `pagination.page_size`. Pass `next_cursor` back as `cursor` (`?cursor=` in REST) until it is `null` or you have enough.
 
-- Each page is a separate billed call. The newest rows are on page one, so stop as soon as the question is answered.
+- Each page is a separate billed call. Posts, reels and videos have the newest rows on page one, so stop as soon as the question is answered.
 - Cursors are opaque and sealed: never build or edit one (that answers `400 invalid_cursor`). A cursor only works for the endpoint and account that issued it.
 - `position` on follow lists keeps counting across pages.
-- To get "the N most recent", compute pages = ceil(N / page size): 25 for Instagram followers, about 200 for Instagram following.
+- To get N rows, compute pages = ceil(N / page size): 25 for Instagram followers, about 200 for Instagram following.
 
 ## Follow lists: read the meta
 
-- `meta.order` is `"newest_first"` (guaranteed) or `"unspecified"` on the rare call where only another order was available. If it is `unspecified`, do not describe positions as recency. Pass `strict_order: true` to get a free `503 order_unavailable` instead, and retry shortly.
+- Instagram follow lists do not promise an order. `meta.order` says what order each page came in: `"newest_first"` or `"unspecified"`. If it is `unspecified`, do not describe positions as recency: say the order is unknown. To find new follows, compare whole lists by `id`. Newest-first access is on request (support@handlehaul.com).
 - `meta.list_hidden: true` means the account hides that list: the page is empty, the list is not. Say the list is hidden, not that it is empty.
 - TikTok follower and following lists are not documented as newest first. Do not claim recency for them.
 

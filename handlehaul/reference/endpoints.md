@@ -15,8 +15,8 @@ Cost: 1 credit per successful call or page unless marked free. On Instagram and 
 | `/instagram/users/by-username/{username}` | `get_profile` | Profile by username. The full public profile, including the numeric user id. 1 credit. |  |
 | `/instagram/users/by-id/{id}` | `get_profile` | Profile by user id. The full public profile for a numeric user id. 1 credit. |  |
 | `/instagram/users/{user}` | `get_profile` | Profile by username or id. Same as the two routes above; accepts either. 1 credit. |  |
-| `/instagram/users/{user}/followers` | `get_followers` | Followers, newest first. Up to 25 accounts a page. 1 credit a page. | `strict_order` |
-| `/instagram/users/{user}/following` | `get_following` | Following, newest first. Up to about 200 accounts a page, newest first. 1 credit a page (free from cache). | `strict_order` |
+| `/instagram/users/{user}/followers` | `get_followers` | Followers of an account. Up to 25 accounts a page, no order promised. 1 credit a page. |  |
+| `/instagram/users/{user}/following` | `get_following` | Accounts an account follows. Up to about 200 accounts a page, no order promised. 1 credit a page. |  |
 | `/instagram/users/{user}/posts` | `get_posts` | Recent posts. Newest posts first, about 12 a page. 1 credit a page. |  |
 | `/instagram/search/users` | `search_users` | Search accounts by name. Up to about 40 results per search. 1 credit a page. | `q` required |
 | `/instagram/users/{user}/reels` | `get_reels` | Reels of an account, newest first (or most viewed). 1 credit a page. Page size about 12. | `sort` (recent, views) |

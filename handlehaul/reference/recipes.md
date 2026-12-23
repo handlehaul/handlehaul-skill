@@ -7,7 +7,7 @@ Five common jobs, with the calls in order and what each costs. Tool names are MC
 1. Viral research by hashtag, sound or keyword
 2. Creator vetting and engagement
 3. Transcripts to scripts
-4. Followers and following, newest first
+4. Followers and following
 5. Comment mining
 
 ---
@@ -82,23 +82,23 @@ There is no transcript endpoint for Instagram Reels. Offer the caption from `get
 
 ---
 
-## 4. Followers and following, newest first
+## 4. Followers and following
 
-**Goal:** answer "who did @x follow recently" or "who are @x's newest followers" on Instagram.
+**Goal:** answer "who does @x follow" or "who are @x's new followers since last time" on Instagram.
 
 1. `get_profile` once to confirm the account is public and get the numeric `id`. If it answers `private_account`, stop: the list is not available.
-2. `get_following` (`/instagram/users/{id}/following`): about 200 accounts a page, position 1 = most recent follow. Or `get_followers` (`/instagram/users/{id}/followers`): up to 25 a page, newest follower first.
-3. Read `meta.order`. Only describe positions as recency when it is `"newest_first"`. For a job where order matters, pass `strict_order: true` (`?strict_order=true`): you get a free `503 order_unavailable` instead of an out-of-order list, and can retry shortly.
+2. `get_following` (`/instagram/users/{id}/following`): about 200 accounts a page. Or `get_followers` (`/instagram/users/{id}/followers`): up to 25 a page. No order is promised.
+3. Read `meta.order`. Only describe positions as recency when it is `"newest_first"`. Otherwise say the order is unknown. A product that needs the latest rows first can ask for newest-first access: support@handlehaul.com.
 4. Read `meta.list_hidden`. If `true`, the account hides that list: say so, do not report it as empty.
-5. Page only as far as needed: the newest rows are on page one. The 50 newest followers = 2 pages; the 200 most recent follows = 1 page.
+5. To find new follows, read the whole list, compare `id`s with the last saved copy, and estimate the cost first: 1,000 followers = 40 pages; 1,000 follows = about 5 pages.
 
 **Rules to state to the user**
 
-- Instagram does not share follow dates. HandleHaul gives the order, never a time.
+- Instagram does not share follow dates. HandleHaul never gives a time.
 - A page can occasionally be one row short. Never report an unfollow from a single comparison. Compare several snapshots taken over time and only call it an unfollow when the account is consistently absent.
 - TikTok `tiktok_get_followers` / `tiktok_get_following` (about 30 a page) are not documented as newest first. Do not describe their order as recency.
 
-**Budget example:** profile (1, +1 if a username had to be looked up) + 1 following page = 2 to 3 credits for the ~200 most recent follows.
+**Budget example:** profile (1, +1 if a username had to be looked up) + 1 following page = 2 to 3 credits for a list of up to about 200 follows.
 
 ---
 

@@ -10,7 +10,7 @@ With the skill installed, Claude knows to:
 - **Vet creators**: profile, recent reels and posts, median engagement, posting cadence, account age and country.
 - **Turn TikTok and YouTube transcripts into scripts or summaries**, using timed segments to find the hook, setup and payoff.
 - **Research Reddit, X, Telegram, Bluesky, Pinterest, Threads, Twitch, Snapchat, Facebook, SoundCloud and Linktree** (beta): subreddit posts and threads, X and Threads profiles and posts, Telegram channel posts, Bluesky profiles, Pinterest pins, Twitch channels and videos, Snapchat profiles and Spotlight videos, Facebook Pages, SoundCloud profiles and Linktree links.
-- **Read follower and following lists newest first** on Instagram, check `meta.order`, and never call a single missing row an unfollow.
+- **Read follower and following lists** on Instagram, compare them by id, check `meta.order` before calling anything recent, and never call a single missing row an unfollow.
 - **Mine comments** for recurring questions, objections and requests.
 - **Spend carefully**: numeric ids instead of usernames, only the pages it needs, an estimate before large jobs and a total at the end.
 
