@@ -1,6 +1,6 @@
 # Recipes
 
-Five common jobs, with the calls in order and what each costs. Tool names are MCP; the REST route is in brackets. Costs assume no cache hits; repeats within the cache window are free.
+Five common jobs, with the calls in order and what each costs. Tool names are MCP; the REST route is in brackets.
 
 ## Contents
 

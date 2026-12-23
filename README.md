@@ -19,7 +19,7 @@ The skill works with either route to the API:
 - the hosted **MCP server** at `https://api.handlehaul.com/mcp` (setup: [handlehaul-mcp](https://github.com/handlehaul/handlehaul-mcp)), or
 - the **REST API** with curl, using `HANDLEHAUL_API_KEY` from the environment.
 
-You need a HandleHaul API key: <https://api.handlehaul.com/signup> (email code or Google). An `hh_test_…` sandbox key returns sample data at no cost for trying things out. Each successful call costs 1 credit on every platform; failed calls and cache hits are free. Plans, or pay as you go from $20 at $2.50 per 1,000 calls; see <https://handlehaul.com/pricing>.
+You need a HandleHaul API key: <https://api.handlehaul.com/signup> (email code or Google). An `hh_test_…` sandbox key returns sample data at no cost for trying things out. Each successful call costs 1 credit on every platform; failed calls are free. Plans, or pay as you go from $20 at $2.50 per 1,000 calls; see <https://handlehaul.com/pricing>.
 
 ## Contents
 

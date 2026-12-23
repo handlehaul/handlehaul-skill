@@ -2,7 +2,7 @@
 
 Generated from `https://api.handlehaul.com/openapi.json`. Base URL `https://api.handlehaul.com/v1`, header `X-Api-Key`. All routes are `GET`.
 
-Every route also takes `fresh=true` (skip the cache, always billed). List routes take `cursor` (except Reddit lists and one-page lists: YouTube channel videos and playlists, Threads, Facebook Page search). Instagram user routes take `by=username|id`. TikTok routes take `raw=true` (TikTok's own JSON in `data`, same price); beta routes always answer in HandleHaul's fields.
+Every route also takes `fresh=true` (skip the cache). List routes take `cursor` (except Reddit lists and one-page lists: YouTube channel videos and playlists, Threads, Facebook Page search). Instagram user routes take `by=username|id`. TikTok routes take `raw=true` (TikTok's own JSON in `data`, same price); beta routes always answer in HandleHaul's fields.
 
 Instagram (41 endpoints) and TikTok (19) are generally available. YouTube, Reddit, X, Telegram, Bluesky, Pinterest, Threads, Twitch, Snapchat, Facebook, SoundCloud and Linktree are in beta: same key, envelope and credits; fields may still be added.
 

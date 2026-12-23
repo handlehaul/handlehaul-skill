@@ -50,7 +50,7 @@ Through MCP, the same code and message come back as a tool error.
 
 - Retry `429`, `502`, `503` (except `platform_disabled`) and `504` with exponential backoff and jitter, honouring `Retry-After` when present. Three attempts is plenty for interactive work.
 - Never retry `400`, `401`, `402`, `403` or `404`: the answer will not change.
-- Never retry a successful call just to get different data; use `fresh: true` once if the user needs live data, knowing it is always billed.
+- Never retry a successful call just to get different data; use `fresh: true` once if the user needs live data.
 
 ```bash
 # Minimal retry loop for scripts

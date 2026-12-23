@@ -127,13 +127,13 @@ List responses carry `pagination.next_cursor`, `pagination.has_more` and `pagina
 - `meta.list_hidden: true` means the account hides that list: the page is empty, the list is not. Say the list is hidden, not that it is empty.
 - TikTok follower and following lists are not documented as newest first. Do not claim recency for them.
 
-## Cost and caching
+## Cost
 
-- 1 credit per successful call or page, on every platform, beta included. Cache hits, errors, `429` answers and sandbox calls cost 0. `resolve` and `account` are always free.
-- `fresh: true` skips the cache and always charges. Use it only when the user needs data from this minute.
+- 1 credit per successful call or page, on every platform, beta included. Errors, `429` answers and sandbox calls cost 0. `resolve` and `account` are always free.
+- `fresh: true` skips the cache. Use it only when the user needs data from this minute.
 - A TikTok transcript for a video without captions still costs 1 credit and returns `available: false`.
 - Before a large job, check the balance (`get_balance` / `GET /account`) and state the estimate: "about 12 pages, 12 credits".
-- Plans, or pay as you go from $20 at $2.50 per 1,000 calls ($2.00 per 1,000 for extra credits on a plan); credits are kept until used. Prices: `https://handlehaul.com/pricing`.
+- Plans, or pay as you go from $20 at $2.50 per 1,000 calls ($2.00 per 1,000 for extra credits on a plan). Prepaid credits last 6 months from purchase, and unused plan credits roll over one month. Prices: `https://handlehaul.com/pricing`.
 
 ## Errors in one line each
 
