@@ -99,7 +99,7 @@ There is no transcript endpoint for Instagram Reels. Offer the caption from `get
 - A page can occasionally be one row short. Never report an unfollow from a single comparison. Compare several snapshots taken over time and only call it an unfollow when the account is consistently absent.
 - TikTok `tiktok_get_followers` / `tiktok_get_following` (about 30 a page) do not promise an order. Do not describe their order as recency.
 
-**Budget example:** profile (1, +1 if a username had to be looked up) + 1 following page = 2 to 3 credits for a list of up to about 200 follows.
+**Budget example:** profile (1, +1 if a username had to be looked up) + 1 following page (2) = 3 to 4 credits for a list of up to about 200 follows.
 
 ---
 
