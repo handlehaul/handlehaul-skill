@@ -2,6 +2,10 @@
 
 The version is `metadata.version` in [`handlehaul/SKILL.md`](handlehaul/SKILL.md).
 
+## 1.1.1 (2026-12-26)
+
+- A page of Instagram followers or following costs 2 credits. Accounts that paid before December 26, 2026 keep 1.
+
 ## 1.1.0 (2026-12-26)
 
 First numbered version.

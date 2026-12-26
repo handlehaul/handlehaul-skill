@@ -6,7 +6,7 @@ Data routes also take `fresh=true`, which asks for fresh data. List routes take 
 
 Instagram (41 endpoints) and TikTok (19) are generally available. YouTube, Reddit, X, Telegram, Bluesky, Pinterest, Threads, Twitch, Snapchat, Facebook, SoundCloud and Linktree are in beta: same key, envelope and credits; fields may still be added.
 
-Cost: 1 credit per successful call or page unless marked free. On Instagram and TikTok lists, +1 credit when a username has to be looked up (`meta.lookup_credits`). Numeric ids and TikTok secUids skip it.
+Cost: 1 credit per successful call or page unless marked otherwise. On Instagram and TikTok lists, +1 credit when a username has to be looked up (`meta.lookup_credits`). Numeric ids and TikTok secUids skip it.
 
 ## Instagram: accounts
 
@@ -15,8 +15,8 @@ Cost: 1 credit per successful call or page unless marked free. On Instagram and 
 | `/instagram/users/by-username/{username}` | `get_profile` | Profile by username. The full public profile, including the numeric user id. 1 credit. |  |
 | `/instagram/users/by-id/{id}` | `get_profile` | Profile by user id. The full public profile for a numeric user id. 1 credit. |  |
 | `/instagram/users/{user}` | `get_profile` | Profile by username or id. Same as the two routes above; accepts either. 1 credit. |  |
-| `/instagram/users/{user}/followers` | `get_followers` | Followers of an account. Up to 25 accounts a page. No order is promised. 1 credit a page. |  |
-| `/instagram/users/{user}/following` | `get_following` | Accounts an account follows. Up to about 200 accounts a page. No order is promised. 1 credit a page. |  |
+| `/instagram/users/{user}/followers` | `get_followers` | Followers of an account. Up to 25 accounts a page. No order is promised. 2 credits a page. |  |
+| `/instagram/users/{user}/following` | `get_following` | Accounts an account follows. Up to about 200 accounts a page. No order is promised. 2 credits a page. |  |
 | `/instagram/users/{user}/posts` | `get_posts` | Recent posts. Newest posts first, about 12 a page. 1 credit a page. |  |
 | `/instagram/search/users` | `search_users` | Search accounts by name. Up to about 40 results per search. 1 credit a page. | `q` required |
 | `/instagram/users/{user}/reels` | `get_reels` | Reels of an account, newest first (or most viewed). 1 credit a page. Page size about 12. | `sort` (recent, views) |

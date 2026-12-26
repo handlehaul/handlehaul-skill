@@ -2,7 +2,7 @@
 name: handlehaul
 description: Fetches public social media data through the HandleHaul API or its hosted MCP server, and picks the right endpoint for the question. Covers Instagram and TikTok, plus YouTube, Reddit, X (Twitter), Telegram, Bluesky, Pinterest, Threads, Twitch, Snapchat, Facebook, SoundCloud and Linktree in beta. Use when the user asks about public social accounts or content - popular posts by hashtag, sound or keyword, creator research and engagement rates, TikTok or YouTube transcripts turned into scripts or summaries, the followers or following of a public Instagram account, subreddits and Reddit threads, X and Threads posts, Telegram channel posts, Twitch channels, Facebook Pages, the links on a Linktree page, or comments grouped into themes, questions and objections. Also covers cost per call, paging and errors.
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
 ---
 
 # HandleHaul: public social media data
@@ -22,7 +22,7 @@ Read the key from `HANDLEHAUL_API_KEY`. Never print, log or repeat it.
 
 1. **Public data only.** Private accounts answer `403 private_account`. Do not try to work around it.
 2. **Acceptable use.** Decline stalking, harassment, doxxing, watching a private individual, spam and personal-data databases. Brand, competitor and creator research, analytics and the user's own product features are fine. Policy: `https://api.handlehaul.com/docs/acceptable-use`.
-3. **A successful call costs 1 credit, and each page is a call.** Use the fewest calls that answer the question. Before a job of more than about 20 calls, tell the user the estimate.
+3. **A successful call costs 1 credit, 2 for a page of Instagram followers or following, and each page is a call.** Use the fewest calls that answer the question. Before a job of more than about 20 calls, tell the user the estimate.
 4. **Keep the numeric id.** On Instagram and TikTok lists, a username that has to be looked up costs 1 extra credit (`meta.lookup_credits`). Call the profile once, then pass its `id`.
 5. **Follow lists have no dates and no promised order.** Say "recent" only when `meta.order` is `"newest_first"`. Otherwise say that the order is not known.
 6. **A row missing from one call is not an unfollow.** Compare several copies of the list before you say so.
@@ -127,7 +127,7 @@ Pass `pagination.next_cursor` back as `cursor`, unchanged, with the same account
 
 ## Cost
 
-- 1 credit per successful call or page on every platform. Errors and test keys cost nothing. `resolve_instagram_url` and `get_balance` are free.
+- 1 credit per successful call or page on every platform, 2 for a page of Instagram followers or following (accounts that paid before December 26, 2026 keep 1). Errors and test keys cost nothing. `resolve_instagram_url` and `get_balance` are free.
 - A TikTok video without captions answers `available: false` and still costs 1 credit.
 - Before a large job, read the balance and the speed limits (`get_balance` or `GET /account`) and state the estimate: "about 12 pages, 12 credits".
 - Prices: `https://handlehaul.com/pricing`.
