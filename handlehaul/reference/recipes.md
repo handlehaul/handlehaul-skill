@@ -14,7 +14,7 @@ Five common jobs, with the calls in order and what each costs. Tool names are MC
 
 ## 1. Viral research by hashtag, sound or keyword
 
-**Goal:** find the posts that are working right now in a niche, and what they have in common.
+**Goal:** find the posts that do well in a niche, and what they have in common.
 
 **TikTok, by hashtag**
 
@@ -72,7 +72,7 @@ Five common jobs, with the calls in order and what each costs. Tool names are MC
 
 1. Find candidates with recipe 1 or `tiktok_get_posts`. Prefer posts where `has_captions` is true: transcripts come from TikTok's captions.
 2. `tiktok_get_transcript` (`/tiktok/post/transcript?url=` or `/tiktok/posts/{post}/transcript`): pass the post id or the tiktok.com video link. Optional `lang` (e.g. `en`); the default is the video's original language. 1 credit.
-3. Check `available`. If `false`, the video has no captions yet: the call still cost 1 credit, so do not retry right away. Pick another video.
+3. Check `available`. If `false`, the video has no captions. The call still cost 1 credit. Pick another video.
 4. Use `segments` (`start`, `end`, `text`, in seconds) to find the hook (first 2 to 3 seconds), the setup, the payoff and the call to action. `languages` lists other caption languages you can request with `lang`.
 5. Write a new script that keeps the structure and pacing, in the user's voice and on the user's topic. Do not hand back someone else's transcript as the user's script.
 
@@ -88,15 +88,16 @@ There is no transcript endpoint for Instagram Reels. Offer the caption from `get
 
 1. `get_profile` once to confirm the account is public and get the numeric `id`. If it answers `private_account`, stop: the list is not available.
 2. `get_following` (`/instagram/users/{id}/following`): about 200 accounts a page. Or `get_followers` (`/instagram/users/{id}/followers`): up to 25 a page. No order is promised.
-3. Read `meta.order`. Only describe positions as recency when it is `"newest_first"`. Otherwise say the order is unknown. A product that needs the latest rows first can ask for newest-first access: support@handlehaul.com.
+3. Read `meta.order`. Only describe positions as recency when it is `"newest_first"`. Otherwise say the order is not known.
 4. Read `meta.list_hidden`. If `true`, the account hides that list: say so, do not report it as empty.
-5. To find new follows, read the whole list, compare `id`s with the last saved copy, and estimate the cost first: 1,000 followers = 40 pages; 1,000 follows = about 5 pages.
+5. Read `meta.truncated`. If `true`, rows are missing: say so, and do not compare this copy with another one.
+6. To find new follows, read the whole list, compare `id`s with the last saved copy, and estimate the cost first: 1,000 followers = 40 pages; 1,000 follows = about 5 pages.
 
 **Rules to state to the user**
 
-- Instagram does not share follow dates. HandleHaul never gives a time.
+- Instagram does not share follow dates. So there is no time to report.
 - A page can occasionally be one row short. Never report an unfollow from a single comparison. Compare several snapshots taken over time and only call it an unfollow when the account is consistently absent.
-- TikTok `tiktok_get_followers` / `tiktok_get_following` (about 30 a page) are not documented as newest first. Do not describe their order as recency.
+- TikTok `tiktok_get_followers` / `tiktok_get_following` (about 30 a page) do not promise an order. Do not describe their order as recency.
 
 **Budget example:** profile (1, +1 if a username had to be looked up) + 1 following page = 2 to 3 credits for a list of up to about 200 follows.
 

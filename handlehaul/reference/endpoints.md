@@ -1,12 +1,12 @@
 # HandleHaul endpoint reference
 
-Generated from `https://api.handlehaul.com/openapi.json`. Base URL `https://api.handlehaul.com/v1`, header `X-Api-Key`. All routes are `GET`.
+Based on `https://api.handlehaul.com/openapi.json`, which has every field. Base URL `https://api.handlehaul.com/v1`, header `X-Api-Key`. All routes are `GET`.
 
-Every route also takes `fresh=true` (skip the cache). List routes take `cursor` (except Reddit lists and one-page lists: YouTube channel videos and playlists, Threads, Facebook Page search). Instagram user routes take `by=username|id`. TikTok routes take `raw=true` (TikTok's own JSON in `data`, same price); beta routes always answer in HandleHaul's fields.
+Data routes also take `fresh=true`, which asks for fresh data. List routes take `cursor` (except Reddit lists and one-page lists: YouTube channel videos and playlists, Threads, Facebook Page search). Instagram user routes take `by=username|id`. TikTok routes take `raw=true` (TikTok's own JSON in `data`, same price).
 
 Instagram (41 endpoints) and TikTok (19) are generally available. YouTube, Reddit, X, Telegram, Bluesky, Pinterest, Threads, Twitch, Snapchat, Facebook, SoundCloud and Linktree are in beta: same key, envelope and credits; fields may still be added.
 
-Cost: 1 credit per successful call or page unless marked free. On Instagram and TikTok, +1 credit when a username has to be looked up (`meta.lookup_credits`); numeric ids and TikTok secUids never pay it.
+Cost: 1 credit per successful call or page unless marked free. On Instagram and TikTok lists, +1 credit when a username has to be looked up (`meta.lookup_credits`). Numeric ids and TikTok secUids skip it.
 
 ## Instagram: accounts
 
@@ -15,8 +15,8 @@ Cost: 1 credit per successful call or page unless marked free. On Instagram and 
 | `/instagram/users/by-username/{username}` | `get_profile` | Profile by username. The full public profile, including the numeric user id. 1 credit. |  |
 | `/instagram/users/by-id/{id}` | `get_profile` | Profile by user id. The full public profile for a numeric user id. 1 credit. |  |
 | `/instagram/users/{user}` | `get_profile` | Profile by username or id. Same as the two routes above; accepts either. 1 credit. |  |
-| `/instagram/users/{user}/followers` | `get_followers` | Followers of an account. Up to 25 accounts a page, no order promised. 1 credit a page. |  |
-| `/instagram/users/{user}/following` | `get_following` | Accounts an account follows. Up to about 200 accounts a page, no order promised. 1 credit a page. |  |
+| `/instagram/users/{user}/followers` | `get_followers` | Followers of an account. Up to 25 accounts a page. No order is promised. 1 credit a page. |  |
+| `/instagram/users/{user}/following` | `get_following` | Accounts an account follows. Up to about 200 accounts a page. No order is promised. 1 credit a page. |  |
 | `/instagram/users/{user}/posts` | `get_posts` | Recent posts. Newest posts first, about 12 a page. 1 credit a page. |  |
 | `/instagram/search/users` | `search_users` | Search accounts by name. Up to about 40 results per search. 1 credit a page. | `q` required |
 | `/instagram/users/{user}/reels` | `get_reels` | Reels of an account, newest first (or most viewed). 1 credit a page. Page size about 12. | `sort` (recent, views) |
@@ -35,10 +35,10 @@ Cost: 1 credit per successful call or page unless marked free. On Instagram and 
 |---|---|---|---|
 | `/instagram/posts/stats` | `get_post_stats` | Like, comment and view counts for up to 20 posts in one call. 1 credit. | `ids` required |
 | `/instagram/posts/{post}` | `get_post` | One post or reel by shortcode, id or URL. 1 credit. |  |
-| `/instagram/posts/{post}/comments` | `get_comments` | Comments on a post. 1 credit a page. Page size about 15. | `sort` (top, newest) |
+| `/instagram/posts/{post}/comments` | `get_comments` | Comments on a post. 1 credit a page. Page size about 15. | `sort` (top, newest, verified) |
 | `/instagram/posts/{post}/likers` | `get_post_likers` | Accounts that liked a post. 1 credit a page. Page size about 100. |  |
 | `/instagram/posts/{post}/insights` | `get_post_insights` | Public insights for a post: likes, comments, type, creation time and whether it ran as a boosted ad. 1 credit. |  |
-| `/instagram/posts/{post}/likers/all` | `get_all_post_likers` | Up to about 1,000 accounts that liked a post, in one call. 1 credit. |  |
+| `/instagram/posts/{post}/likers/all` | `get_all_post_likers` | Accounts that liked a post, in one call: usually about 100 to 200 at most. `meta.truncated` says when rows are missing. 1 credit. |  |
 | `/instagram/oembed` | `get_post_embed` | Embed data for a post or reel URL (oEmbed), or what an instagram.com/s/ share link points to. 1 credit. | `url` required |
 | `/instagram/comments/{comment}/replies` | `get_comment_replies` | Replies to a comment. 1 credit a page. | `post` required |
 | `/instagram/comments/{comment}/likers` | `get_comment_likers` | Accounts that liked a comment. 1 credit a page. |  |
@@ -69,7 +69,7 @@ Cost: 1 credit per successful call or page unless marked free. On Instagram and 
 | Route | MCP tool | What it returns | Other parameters |
 |---|---|---|---|
 | `/tiktok/users/{user}` | `tiktok_get_profile` | TikTok profile: bio, verified and private flags, follower, following, like and video counts. 1 credit. |  |
-| `/tiktok/users/{user}/posts` | `tiktok_get_posts` | Videos and photo posts of a TikTok account, newest first. 1 credit a page. Page size about 16. |  |
+| `/tiktok/users/{user}/posts` | `tiktok_get_posts` | Videos and photo posts of a TikTok account, newest first after any pinned posts (`is_pinned`). 1 credit a page. Page size about 16. |  |
 | `/tiktok/users/{user}/reposts` | `tiktok_get_reposts` | Videos a TikTok account reposted. 1 credit a page. Page size up to 30. |  |
 | `/tiktok/users/{user}/liked` | `tiktok_get_liked` | Videos a TikTok account liked (when its liked list is public). 1 credit a page. Page size about 16. |  |
 | `/tiktok/users/{user}/followers` | `tiktok_get_followers` | Followers of a TikTok account. 1 credit a page. Page size about 30. |  |
@@ -90,7 +90,7 @@ Cost: 1 credit per successful call or page unless marked free. On Instagram and 
 
 ## YouTube (beta)
 
-`{channel}`: @handle, UC… channel id or youtube.com channel URL. `{video}`: 11-character id or a watch, youtu.be, /shorts/ or /embed/ link. `{playlist}`: PL…/UU… id or a URL with `list=`. URLs must be URL-encoded.
+`{channel}`: @handle, channel id or youtube.com channel URL. `{video}`: 11-character id or a watch, youtu.be, /shorts/ or /embed/ link. `{playlist}`: playlist id or a URL with `list=`. URLs must be URL-encoded.
 
 | Route | MCP tool | What it returns | Other parameters |
 |---|---|---|---|
@@ -105,7 +105,7 @@ Cost: 1 credit per successful call or page unless marked free. On Instagram and 
 
 ## Reddit (beta)
 
-`{subreddit}`: `python`, `r/python` or a reddit.com/r/ link. `{post}`: id (`1m4k2ab` or `t3_1m4k2ab`) or post link. `{username}`: `spez`, `u/spez` or a profile link. List routes return one page of up to 100 rows; `pagination.next_cursor` is always `null`.
+`{subreddit}`: `python`, `r/python` or a reddit.com/r/ link. `{post}`: the `id` of a post row, or a post link. `{username}`: `spez`, `u/spez` or a profile link. List routes return one page of up to 100 rows; `pagination.next_cursor` is always `null`.
 
 | Route | MCP tool | What it returns | Other parameters |
 |---|---|---|---|
@@ -117,7 +117,7 @@ Cost: 1 credit per successful call or page unless marked free. On Instagram and 
 
 ## X (beta)
 
-`{username}`: with or without @, or an x.com profile link. `{post}`: numeric id or an x.com/…/status/… link (URL-encoded).
+`{username}`: with or without @, or an x.com profile link. `{post}`: numeric id or an x.com post link (URL-encoded).
 
 | Route | MCP tool | What it returns | Other parameters |
 |---|---|---|---|
@@ -138,7 +138,7 @@ Cost: 1 credit per successful call or page unless marked free. On Instagram and 
 
 ## Threads (beta)
 
-`{username}`: with or without @, or a threads.com profile link. `{post}`: the full threads.com or threads.net post link, URL-encoded (a post code alone is not enough). A Threads account that does not exist can answer a free `502 upstream_unavailable` that says it may not exist.
+`{username}`: with or without @, or a threads.com profile link. `{post}`: the full threads.com or threads.net post link, URL-encoded (a post code alone is not enough).
 
 | Route | MCP tool | What it returns | Other parameters |
 |---|---|---|---|
@@ -150,7 +150,7 @@ Cost: 1 credit per successful call or page unless marked free. On Instagram and 
 
 ## Twitch, Snapchat, Facebook, SoundCloud, Linktree (beta)
 
-`{channel}`, `{username}`, `{profile}`: the name, or the platform's profile link (URL-encoded). `{spotlight}`: Spotlight id or snapchat.com/spotlight/ link. Facebook takes a Page or profile name, not a numeric id or profile.php link; a Facebook account that does not exist can answer a free `502 upstream_unavailable`. A Snapchat username with no public profile answers a free `404`.
+`{channel}`, `{username}`, `{profile}`: the name, or the platform's profile link (URL-encoded). `{spotlight}`: Spotlight id or snapchat.com/spotlight/ link. Facebook takes a Page or profile name, not a numeric id or profile.php link. An account that does not exist, or that has no public profile, answers `404`.
 
 | Route | MCP tool | What it returns | Other parameters |
 |---|---|---|---|
@@ -171,4 +171,4 @@ Cost: 1 credit per successful call or page unless marked free. On Instagram and 
 | `/status` | `(none)` | Service status (no key) |  |
 | `/account` | `get_balance` | Your balance and limits (free) |  |
 
-Page sizes are approximate and set by the platform. The newest rows are on page one.
+Page sizes are approximate and set by the platform.

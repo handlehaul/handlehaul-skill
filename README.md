@@ -1,58 +1,37 @@
 <a href="https://handlehaul.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/handlehaul/handlehaul-skill/main/.github/assets/logo-on-dark.png"><img src="https://raw.githubusercontent.com/handlehaul/handlehaul-skill/main/.github/assets/logo.png" alt="HandleHaul" width="233" height="48"></picture></a>
 
-# HandleHaul skill for Claude
-
-An [Agent Skill](https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview) that teaches Claude how to use the [HandleHaul API](https://api.handlehaul.com/docs), one API for public social media data: which endpoint answers which question, what each call costs, how to paginate and how to handle errors. It covers all 95 endpoints: Instagram (41) and TikTok (19), generally available, and YouTube (8), Reddit (5), X (3), Telegram (1), Bluesky (3), Pinterest (2), Threads (5), Twitch (2), Snapchat (2), Facebook (2), SoundCloud (1) and Linktree (1) in beta.
-
-With the skill installed, Claude knows to:
-
-- **Research what's going viral** by TikTok hashtag, sound or keyword, or Instagram hashtag and trending Reels audio, and rank the results by engagement.
-- **Vet creators**: profile, recent reels and posts, median engagement, posting cadence, account age and country.
-- **Turn TikTok and YouTube transcripts into scripts or summaries**, using timed segments to find the hook, setup and payoff.
-- **Research Reddit, X, Telegram, Bluesky, Pinterest, Threads, Twitch, Snapchat, Facebook, SoundCloud and Linktree** (beta): subreddit posts and threads, X and Threads profiles and posts, Telegram channel posts, Bluesky profiles, Pinterest pins, Twitch channels and videos, Snapchat profiles and Spotlight videos, Facebook Pages, SoundCloud profiles and Linktree links.
-- **Read follower and following lists** on Instagram, compare them by id, check `meta.order` before calling anything recent, and never call a single missing row an unfollow.
-- **Mine comments** for recurring questions, objections and requests.
-- **Spend carefully**: numeric ids instead of usernames, only the pages it needs, an estimate before large jobs and a total at the end.
-
-The skill works with either route to the API:
-
-- the hosted **MCP server** at `https://api.handlehaul.com/mcp` (setup: [handlehaul-mcp](https://github.com/handlehaul/handlehaul-mcp)), or
-- the **REST API** with curl, using `HANDLEHAUL_API_KEY` from the environment.
-
-You need a HandleHaul API key: <https://api.handlehaul.com/signup> (email code or Google). An `hh_test_…` sandbox key returns sample data at no cost for trying things out. Each successful call costs 1 credit on every platform; failed calls are free. Plans, or pay as you go from $20 at $2.50 per 1,000 calls; see <https://handlehaul.com/pricing>.
-
-## Contents
-
-```
-handlehaul/
-├── SKILL.md                 # when to use it, ground rules, question → endpoint map
-└── reference/
-    ├── endpoints.md         # every route, its MCP tool, page size and parameters
-    ├── recipes.md           # five workflows with call order and budgets
-    └── errors.md            # every error code, retry policy, rate limits
-```
-
-Endpoint facts come from the public [OpenAPI spec](https://api.handlehaul.com/openapi.json) and the [docs](https://api.handlehaul.com/docs).
-
-## Install
-
-### Claude Code
-
-Copy the `handlehaul` folder into your personal skills folder (available in every project):
+The [HandleHaul](https://handlehaul.com) agent skill: it teaches Claude to get public social media data, from 14 platforms. For Claude Code:
 
 ```bash
 git clone https://github.com/handlehaul/handlehaul-skill.git
-mkdir -p ~/.claude/skills
-cp -R handlehaul-skill/handlehaul ~/.claude/skills/
+mkdir -p ~/.claude/skills && cp -R handlehaul-skill/handlehaul ~/.claude/skills/
+export HANDLEHAUL_API_KEY=<your key>
 ```
 
-Or into a project's `.claude/skills/` folder to share it with everyone working in that repository. Then set your key:
+Ask "How many followers does @natgeo have on Instagram?" and Claude makes this call:
 
 ```bash
-export HANDLEHAUL_API_KEY=hh_live_your_key
+curl -s "https://api.handlehaul.com/v1/instagram/users/natgeo" -H "X-Api-Key: $HANDLEHAUL_API_KEY"
 ```
 
-For tool calls instead of curl, also connect the MCP server:
+```json
+{
+  "data": { "id": "87873026", "username": "natgeo", "is_private": false, "counts": { "followers": 34026, "following": 426, "posts": 56 } },
+  "meta": { "request_id": "req_...", "credits_charged": 0 }
+}
+```
+
+(Shortened, with sample data from a test key.) The skill knows which endpoint answers a question, what a call costs, how to page and what to do with an error. It works with the [REST API](https://api.handlehaul.com/docs) and with the [MCP server](https://github.com/handlehaul/handlehaul-mcp).
+
+## API key
+
+Create a key at [api.handlehaul.com/signup](https://api.handlehaul.com/signup) and set it as `HANDLEHAUL_API_KEY`. The key spends your credits, so do not paste it into a chat or a file you commit. The skill reads it from the environment and does not print it.
+
+## Setup
+
+### Claude Code
+
+The commands above install it for all your projects. To share it with a team, copy the `handlehaul` folder to `.claude/skills/` in the repository. To use tools instead of curl, also add the MCP server:
 
 ```bash
 claude mcp add --transport http handlehaul https://api.handlehaul.com/mcp \
@@ -61,49 +40,50 @@ claude mcp add --transport http handlehaul https://api.handlehaul.com/mcp \
 
 ### Claude.ai and Claude Desktop
 
-1. Build the zip (or download it from the repository's releases, when available):
-
-   ```bash
-   ./build.sh   # writes dist/handlehaul-skill.zip
-   ```
-
-2. In Claude, open **Settings → Capabilities → Skills**, choose **Upload skill** and select `dist/handlehaul-skill.zip`. Skills need code execution to be turned on.
-3. Add the HandleHaul MCP server as a custom connector (setup in [handlehaul-mcp](https://github.com/handlehaul/handlehaul-mcp#claude-desktop)) so Claude can call the tools. The skill then tells it which tool to use. Do not paste a live key into a chat.
+1. Run `./build.sh`. It writes `dist/handlehaul-skill.zip`.
+2. In Claude, open **Settings**, **Capabilities**, **Skills**, choose **Upload skill** and pick the zip. Skills need code execution to be on.
+3. Add the MCP server ([how to](https://github.com/handlehaul/handlehaul-mcp#claude-desktop)), so that Claude can make the calls.
 
 ### Claude API
 
-Upload the same folder through the Skills API and attach it to requests that use the code execution tool. See the [Agent Skills docs](https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview).
+Upload the `handlehaul` folder with the Skills API. See the [Agent Skills docs](https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview).
 
-## Build
+## Errors
 
-`build.sh` checks the frontmatter and writes `dist/handlehaul-skill.zip` with the `handlehaul/` folder at the root of the archive, the layout Claude.ai expects. It needs `zip`, which ships with macOS and most Linux distributions.
+Failed calls are free. The skill tells Claude which errors are answers ("this account is private"), which ones to fix, and which ones to try again. The list is in [errors.md](handlehaul/reference/errors.md).
 
-## Try it
+## Retries
 
-> *"Using HandleHaul, find the 10 most-shared TikToks under #booktok this week and tell me what their hooks have in common."*
+`429` and `5xx` answers are tried again after `Retry-After`, three times at most. Other `4xx` errors are not repeated.
 
-> *"Vet @natgeo on Instagram: median engagement on the last 12 reels and how often they post."*
+## Paging
 
-> *"Who did @nasa follow most recently? Just the first page."*
+Each page of a list is one billed call, so say how much you need. For a job of more than about 20 calls, the skill tells Claude to give you an estimate first. [Prices](https://handlehaul.com/pricing).
 
-> *"What were the top posts in r/espresso this week, and what do the comments on the top one complain about?"*
+- A list can end early. `meta.truncated` is `true` when the API knows that rows are missing.
+- Follow lists do not promise an order, and have no dates.
 
-## Rules the skill follows
+## Platforms
 
-- Public data only. Private accounts are reported as private, never worked around.
-- HandleHaul's [acceptable use policy](https://api.handlehaul.com/docs/acceptable-use) applies: no stalking, harassment, spam or personal-data databases.
-- The API key is read from the environment or the MCP connector and never printed.
+Instagram and TikTok, and in beta YouTube, Reddit, X, Telegram, Bluesky, Pinterest, Threads, Twitch, Snapchat, Facebook, SoundCloud and Linktree. Every endpoint is in [endpoints.md](handlehaul/reference/endpoints.md). [recipes.md](handlehaul/reference/recipes.md) has five workflows. Things to ask:
+
+- "Find 10 TikToks under #booktok with many shares and tell me what their openings have in common."
+- "What is the median engagement of @natgeo on its last 12 reels?"
+- "What were the top posts in r/espresso this week, and what do the comments on the first one say?"
+
+Public data only. The [acceptable use policy](https://api.handlehaul.com/docs/acceptable-use) applies: no stalking, harassment, spam or personal-data databases.
+
+## Test keys
+
+Keys that start with `hh_test_` return sample data and cost nothing. Claude tells you when an answer is sample data.
 
 ## Links
 
-- Website: <https://handlehaul.com>
-- API docs: <https://api.handlehaul.com/docs>
-- MCP server: <https://github.com/handlehaul/handlehaul-mcp>
-- JavaScript / TypeScript SDK: <https://github.com/handlehaul/handlehaul-js>
-- Python SDK: <https://github.com/handlehaul/handlehaul-python>
-- Status: <https://api.handlehaul.com/status>
-- Support: support@handlehaul.com
+- [API docs](https://api.handlehaul.com/docs) and [OpenAPI document](https://api.handlehaul.com/openapi.json)
+- [MCP server](https://github.com/handlehaul/handlehaul-mcp), [JavaScript SDK and CLI](https://github.com/handlehaul/handlehaul-js) and [Python SDK](https://github.com/handlehaul/handlehaul-python)
+- [Changelog](CHANGELOG.md)
+- Support: [support@handlehaul.com](mailto:support@handlehaul.com)
 
-## License
+HandleHaul is operated by Oxynlabs, LLC and is not affiliated with Instagram, Meta, TikTok, YouTube, Google, Reddit, X, Telegram, Bluesky, Pinterest, Threads, Twitch, Snapchat, Facebook, SoundCloud or Linktree.
 
-MIT. Use of the hosted API is subject to the [HandleHaul API terms](https://api.handlehaul.com/terms). HandleHaul is operated by Oxynlabs, LLC.
+MIT © Oxynlabs, LLC. The API is covered by the [API terms](https://api.handlehaul.com/terms).
