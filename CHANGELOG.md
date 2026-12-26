@@ -2,7 +2,7 @@
 
 The version is `metadata.version` in [`handlehaul/SKILL.md`](handlehaul/SKILL.md).
 
-## 1.1.0 (unreleased)
+## 1.1.0 (2026-12-26)
 
 First numbered version.
 
